@@ -1,0 +1,69 @@
+@use 'mixins' as *;
+
+.business-model {
+  .hero {
+    padding-block: fluid(40, 72);
+
+    &__art {
+      aspect-ratio: 1.42;
+      border-radius: 40% 40% 18px 18px / 46% 46% 18px 18px;
+
+      img { object-position: 50% 15%; }
+    }
+  }
+
+  .footer__in { padding-block: 24px; }
+}
+
+@media (min-width: 820px) and (max-width: 979px) {
+  .business-model {
+    .header__menu { display: inline-flex; }
+
+    .nav {
+      position: absolute;
+      top: 68px;
+      right: 0;
+      left: 0;
+      display: none;
+      padding: 8px 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: var(--shadow-lift);
+
+      &.nav--open { display: grid; }
+
+      a:not(.btn) {
+        min-height: 52px;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.125rem;
+      }
+
+      .btn { min-height: 50px; margin: 18px 0 0; }
+    }
+  }
+}
+
+@media (min-width: 980px) {
+  .business-model {
+    .header__menu { display: none; }
+
+    .nav {
+      position: static;
+      display: flex;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+
+      a:not(.btn) {
+        min-height: 44px;
+        padding-inline: 14px;
+        border: 0;
+        font-size: 1rem;
+      }
+
+      .btn { min-height: 44px; margin: 0 0 0 12px; }
+    }
+  }
+}

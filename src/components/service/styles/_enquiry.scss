@@ -1,0 +1,54 @@
+@use 'mixins' as *;
+
+.enquiry {
+  display: grid; gap: 36px;
+  @include from($desktop) { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+  h2 + p { margin-top: 10px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+  &__fields {
+    display: flex; flex-direction: column;
+    padding: fluid(20, 32); border: 1px solid var(--line); border-radius: 18px;
+    background: var(--white); box-shadow: var(--shadow-lift);
+    label { margin-bottom: 6px; font-size: 0.9375rem; font-weight: 700; }
+    input, textarea {
+      width: 100%; min-height: 48px; margin-bottom: 16px; padding: 11px 14px;
+      // Darker than --line so the field edge is easy to see
+      border: 1px solid color-mix(in srgb, var(--teal) 75%, white); border-radius: 10px; background: var(--white);
+      &::placeholder { color: var(--ink-soft); opacity: 0.85; }
+    }
+    textarea { resize: vertical; }
+    .btn { align-self: flex-start; }
+  }
+}
+
+.chip {
+  cursor: pointer;
+  input { position: absolute; opacity: 0; }
+  span {
+    @include pill;
+    padding: 6px 16px; border: 1px solid var(--line); background: var(--white);
+    font-size: 0.9375rem; font-weight: 500; line-height: 1.25;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  &:hover span { border-color: var(--teal); }
+  input:checked + span { background: var(--teal-dark); border-color: var(--teal-dark); color: var(--white); }
+  input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+}
+
+.note {
+  margin-top: 18px; padding: 16px 18px; border-radius: 10px; background: var(--mint);
+  pre { margin: 10px 0 4px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+.bar {
+  position: fixed; z-index: 9; left: 50%; bottom: 18px;
+  display: flex; align-items: center; gap: 18px;
+  width: max-content; max-width: calc(100% - 24px); padding: 7px 7px 7px 22px;
+  border-radius: 999px; background: var(--ink); color: var(--white); box-shadow: var(--shadow-lift);
+  font-weight: 700; font-size: 0.9375rem;
+  transform: translate(-50%, 140%); visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.35s;
+  &--show { transform: translate(-50%, 0); visibility: visible; }
+  a { @include pill; padding-inline: 18px; background: var(--white); color: var(--ink); white-space: nowrap; &:hover { background: var(--mint); } }
+}

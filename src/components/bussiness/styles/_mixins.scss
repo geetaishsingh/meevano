@@ -1,0 +1,23 @@
+$tablet: 820px;
+$desktop: 1080px;
+
+@mixin from($width) {
+  @media (min-width: $width) { @content; }
+}
+
+// Fluid size between two pixel values, from a 360px to a 1440px screen
+@function fluid($min, $max) {
+  $slope: calc(($max - $min) / 1080);
+  @return clamp(#{$min}px, calc(#{$min}px + #{$slope} * (100vw - 360px)), #{$max}px);
+}
+
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
