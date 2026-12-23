@@ -1,0 +1,27 @@
+@use "../components/Trust/Trust";
+
+:root {
+  --ink: #102d3a;
+  --ink-rgb: 16, 45, 58;
+  --ink-soft: #4d6570;
+  --teal: #397a85;
+  --teal-rgb: 57, 122, 133;
+  --teal-dark: #245866;
+  --mint: #edf5f3;
+  --line: #dce7e5;
+  --white: #fff;
+  --white-rgb: 255, 255, 255;
+
+  --page-background: #fbfcfb;
+  --hero-panel-start: #eff7f5;
+  --hero-panel-end: #dcebea;
+  --status-green: #2d8068;
+  --commitment-number: #9bb1b5;
+  --audience-blue: #dde8ef;
+  --audience-green: #dfebe2;
+  --audience-amber: #f2ead8;
+  --audience-violet: #e8e4ef;
+  --reporting-label: #9dc9c7;
+  --reporting-text: #c6d4d8;
+  --report-step-background: #315f6b;
+}
