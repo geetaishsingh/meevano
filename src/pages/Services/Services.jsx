@@ -125,14 +125,19 @@ export default function Services() {
       <PageHero
         eyebrowIcon={Grid2X2}
         eyebrow="Our Services"
-        title="Complete digital services, built to work together."
-        description="Explore 27 specialized services across website development, managed infrastructure, branding & growth, and business engagement."
+        title="Beyond websites. Complete digital management."
+        description="From UI/UX design, development, domains, hosting, and server management to SEO, product listings, and CRM—we manage your entire digital ecosystem."
         actionLabel="Browse catalog"
         actionHref="#service-catalog"
         panelIcon={Layers}
         statusIcon={CheckCircle2}
-        statusTitle="27 modular services"
-        statusSubtitle="Pick what you need, scale anytime"
+        statusTitle="Fully managed services"
+        statusSubtitle="Built, hosted, secured & supported"
+        highlights={[
+          { label: "Web & UI/UX", value: "Custom Built", tone: "teal" },
+          { label: "Hosting & SSL", value: "Managed", tone: "indigo" },
+          { label: "SEO & CRM", value: "Integrated", tone: "emerald" },
+        ]}
       />
 
       <section className="services-filter-bar" id="service-catalog" aria-label="Filter service categories">

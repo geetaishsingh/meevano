@@ -31,10 +31,10 @@ import SmartLink from "../../components/ui/SmartLink/SmartLink";
 import "./Home.scss";
 
 const audiences = [
-  { icon: UserRound, label: "Creators & Influencers", tone: "indigo" },
-  { icon: Briefcase, label: "Professionals & Consultants", tone: "teal" },
-  { icon: Award, label: "Public Personalities", tone: "amber" },
-  { icon: Megaphone, label: "Businesses & Brands", tone: "rose" },
+  { icon: UserRound, label: "Vendors & Small Businesses", tone: "indigo" },
+  { icon: Briefcase, label: "Entrepreneurs & Service Providers", tone: "teal" },
+  { icon: Award, label: "Creators & Influencers", tone: "amber" },
+  { icon: Megaphone, label: "Professionals & Brands", tone: "rose" },
 ];
 
 const bentoServices = [
@@ -112,22 +112,22 @@ const faqs = [
   {
     question: "Who is Meevano built for?",
     answer:
-      "Meevano is designed for creators, influencers, independent professionals, public personalities, and growing businesses who want a cohesive, professionally managed digital presence.",
+      "Meevano is built for vendors, small businesses, entrepreneurs, creators, influencers, professionals, and service providers—regardless of size or technical knowledge.",
   },
   {
-    question: "Can I start with just one service and add more later?",
+    question: "How is Meevano different from a typical web agency?",
     answer:
-      "Yes. Our catalog is modular—you can start with a personal website or brand identity and add website management, SEO, booking, or CRM capabilities as your needs grow.",
+      "We don't simply develop websites and hand them over. Meevano takes responsibility for managing your entire digital ecosystem—planning, UI/UX, development, domains, hosting, deployment, servers, security, backups, and ongoing growth.",
   },
   {
     question: "Do I need technical skills to manage my website?",
     answer:
-      "No. Meevano handles hosting, domain setup, security, updates, and backups so you can focus on your work, content, and audience.",
+      "No. You focus on your business, products, and customers while Meevano handles your digital infrastructure, updates, performance, and technical support.",
   },
   {
-    question: "How do I get started?",
+    question: "How does Meevano's pricing and business model work?",
     answer:
-      "Explore our services catalog or reach out to our team via the Information page to book a consultation and map out your setup.",
+      "We operate through flexible subscription-based services and mutually agreed commission-based arrangements so you can establish a strong online presence without technical complexity.",
   },
 ];
 
@@ -142,15 +142,15 @@ export default function Home() {
           <div className="home-hero__copy">
             <span className="home-hero__kicker">
               <Sparkles size={14} aria-hidden="true" />
-              Digital Presence Studio &amp; Platform
+              Beyond Websites · Complete Digital Management
             </span>
             <h1>
-              Build, brand &amp; grow your digital presence with <em>Meevano</em>
+              You focus on your business. <em>We take care</em> of your digital world.
             </h1>
             <p>
-              Helping creators, influencers, professionals, and public
-              personalities launch standout websites, cohesive brand identities,
-              and connected growth workflows—all in one place.
+              Meevano is a fully managed digital presence and business growth
+              company—handling planning, UI/UX design, development, hosting,
+              security, leads, and ongoing management so you never have to.
             </p>
             <div className="home-hero__actions">
               <SmartLink className="btn btn-primary" to="/services">
@@ -162,10 +162,10 @@ export default function Home() {
               </SmartLink>
             </div>
             <div className="home-hero__checks">
-              <span><Check size={15} aria-hidden="true" />Custom Websites</span>
-              <span><Check size={15} aria-hidden="true" />Brand Identity</span>
-              <span><Check size={15} aria-hidden="true" />Managed Hosting</span>
-              <span><Check size={15} aria-hidden="true" />CRM &amp; Growth</span>
+              <span><Check size={15} aria-hidden="true" />UI/UX &amp; Development</span>
+              <span><Check size={15} aria-hidden="true" />Hosting &amp; Servers</span>
+              <span><Check size={15} aria-hidden="true" />Security &amp; Backups</span>
+              <span><Check size={15} aria-hidden="true" />Leads &amp; Growth</span>
             </div>
           </div>
 

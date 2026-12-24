@@ -87,6 +87,11 @@ export default function Trust() {
         statusIcon={CheckCircle2}
         statusTitle="Protected by design"
         statusSubtitle="Privacy & safety controls"
+        highlights={[
+          { label: "Security", value: "SSL & Backups", tone: "teal" },
+          { label: "Privacy", value: "Confidential", tone: "indigo" },
+          { label: "Safety Team", value: "Human Review", tone: "emerald" },
+        ]}
       />
 
       <section className="trust-overview" aria-label="Trust commitments">

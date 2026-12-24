@@ -84,8 +84,8 @@ export default function Footer() {
             <MeevanoLogo variant="light" />
           </SmartLink>
           <p>
-            Create, manage, and grow your digital presence with one connected
-            platform built for momentum.
+            Beyond Websites. Complete Digital Management. You focus on your
+            business. We take care of your digital world.
           </p>
           <div className="site-footer__contacts">
             <a className="site-footer__contact" href="mailto:joinmeevano@gmail.com">

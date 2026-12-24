@@ -99,6 +99,11 @@ export default function Information() {
         statusIcon={MessageCircle}
         statusTitle="Support, made simple"
         statusSubtitle="Guides and people ready to help"
+        highlights={[
+          { label: "Support", value: "Dedicated", tone: "teal" },
+          { label: "Resources", value: "12+ Guides", tone: "indigo" },
+          { label: "Response", value: "Prioritized", tone: "emerald" },
+        ]}
       />
 
       <section className="info-support" id="support-options" aria-label="Support options">

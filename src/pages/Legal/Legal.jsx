@@ -43,6 +43,11 @@ export default function Legal() {
         statusIcon={ShieldCheck}
         statusTitle="Transparent by design"
         statusSubtitle="Policies for a trusted platform"
+        highlights={[
+          { label: "Documents", value: "9 Policies", tone: "teal" },
+          { label: "Data Safety", value: "Protected", tone: "indigo" },
+          { label: "Standards", value: "Compliant", tone: "emerald" },
+        ]}
       />
 
       <section className="legal-policies" id="legal-policies" aria-label="Legal policies">

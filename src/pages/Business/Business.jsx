@@ -121,14 +121,19 @@ export default function Business() {
       <PageHero
         eyebrowIcon={Briefcase}
         eyebrow="Business Model"
-        title="A business model built to grow together."
-        description="A simple, transparent, and creator-friendly model that helps you build your online presence, grow your brand, and earn with Meevano."
+        title="You focus on your business. We take care of your digital world."
+        description="A flexible, managed-service model combining subscription plans and mutually agreed commission arrangements—so businesses and creators grow without technical overhead."
         actionLabel="View plans"
         actionHref="#subscription-plans"
         panelIcon={TrendingUp}
         statusIcon={Handshake}
-        statusTitle="Transparent & aligned"
-        statusSubtitle="Clear pricing, zero hidden terms"
+        statusTitle="Managed ecosystem"
+        statusSubtitle="Subscription & commission options"
+        highlights={[
+          { label: "Plans From", value: "₹999/mo", tone: "teal" },
+          { label: "Commission", value: "From 10%", tone: "indigo" },
+          { label: "Tech Setup", value: "Included", tone: "emerald" },
+        ]}
       />
 
       <section className="business-journey" id="business-model">
