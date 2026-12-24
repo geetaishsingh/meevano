@@ -1,0 +1,42 @@
+@use 'mixins' as *;
+
+.header {
+  position: sticky; z-index: 10; top: 0;
+  background: rgb(255 255 255 / 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  &__in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  &__menu {
+    @include pill;
+    padding-inline: 18px; border: 1.5px solid var(--line); background: none; font-weight: 700;
+    @include from($tablet) { display: none; }
+  }
+}
+
+.logo {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none;
+  svg { color: var(--teal); }
+}
+
+.nav {
+  display: none; align-items: center;
+  a:not(.btn) {
+    display: flex; align-items: center; min-height: 44px; padding-inline: 14px;
+    color: var(--ink-soft); font-weight: 500; text-decoration: none;
+    &:hover { color: var(--ink); }
+  }
+  .btn { min-height: 44px; margin-left: 12px; padding-inline: 20px; }
+
+  &--open {
+    position: absolute; top: 68px; left: 0; right: 0;
+    display: grid; padding: 8px 20px 24px;
+    background: var(--white); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-lift);
+    a:not(.btn) { min-height: 52px; padding: 0; font-size: 1.125rem; border-bottom: 1px solid var(--line); }
+    .btn { margin: 18px 0 0; min-height: 50px; }
+  }
+  @include from($tablet) {
+    position: static; display: flex; padding: 0; border: 0; box-shadow: none; background: none;
+    a:not(.btn) { min-height: 44px; padding-inline: 14px; font-size: 1rem; border: 0; }
+    .btn { margin: 0 0 0 12px; min-height: 44px; }
+  }
+}

@@ -1,0 +1,24 @@
+@use 'mixins' as *;
+
+.dialog {
+  width: min(900px, 100% - 32px); max-height: calc(100dvh - 32px);
+  padding: 0; border: 0; overflow: auto; border-radius: 18px;
+  background: var(--white); color: var(--ink); box-shadow: var(--shadow-lift);
+  &::backdrop { background: rgb(16 45 58 / 0.5); }
+
+  &__in {
+    display: grid;
+    @include from($tablet) { grid-template-columns: 1fr 1fr; }
+    > img {
+      width: 100%; height: 100%; max-height: 230px; object-fit: cover; object-position: 60% 50%;
+      @include from($tablet) { max-height: none; min-height: 480px; }
+    }
+  }
+  &__body { padding: fluid(24, 40); }
+  h2 { font-size: fluid(26, 34); }
+  p { margin-top: 10px; }
+  h3 { margin-top: 24px; }
+  ul { margin-top: 8px; list-style: none; }
+  li { display: flex; gap: 10px; padding: 7px 0; color: var(--ink-soft); svg { flex: none; margin-top: 3px; color: var(--teal); } }
+  &__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 22px; }
+}
