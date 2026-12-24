@@ -1,21 +1,17 @@
-import React from "react";
 import {
     ArrowRight,
     Award,
     CheckCircle2,
     Eye,
     GraduationCap,
-    Handshake,
     Headset,
     LockKeyhole,
     Mail,
     Megaphone,
     MessageSquareWarning,
     ShieldCheck,
-    Star,
     Store,
     Tag,
-    TrendingUp,
     UserRound,
     Users,
 } from "lucide-react";

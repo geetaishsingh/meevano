@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/main.scss'
-import Trust from './components/Trust/Trust'
+import Routes from './Routing/Routes'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Trust/>
+    <Routes />
   </StrictMode>,
 )
