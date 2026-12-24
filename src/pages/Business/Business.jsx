@@ -1,0 +1,287 @@
+import { useState } from "react";
+import {
+  ArrowRight,
+  Briefcase,
+  Check,
+  CheckCircle2,
+  Crown,
+  FileSpreadsheet,
+  Gift,
+  Handshake,
+  Laptop,
+  Percent,
+  Rocket,
+  ShoppingCart,
+  TrendingUp,
+  UserPlus,
+  Wallet,
+} from "lucide-react";
+import AuthModal from "../../components/ui/AuthModal/AuthModal";
+import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
+import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
+import PageHero from "../../components/ui/PageHero/PageHero";
+import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import "./Business.scss";
+
+const creatorJourney = [
+  {
+    icon: UserPlus,
+    title: "Join Meevano",
+    description: "Sign up and tell us about your brand, goals, and audience.",
+    tone: "teal",
+  },
+  {
+    icon: Laptop,
+    title: "Get Your Website",
+    description: "We create and configure your personal or business website for you.",
+    tone: "blue",
+  },
+  {
+    icon: Rocket,
+    title: "Grow Your Brand",
+    description: "Use your site to showcase work, sell offerings, and get bookings.",
+    tone: "indigo",
+  },
+  {
+    icon: Handshake,
+    title: "Earn Together",
+    description: "Grow sustainably through transparent subscriptions and commissions.",
+    tone: "green",
+  },
+];
+
+const revenueWays = [
+  {
+    icon: Crown,
+    title: "Subscription",
+    description: "A simple monthly plan for advanced features, tools, and ongoing support.",
+    tone: "teal",
+  },
+  {
+    icon: Percent,
+    title: "Transaction Commission",
+    description: "A transparent commission on eligible sales and bookings.",
+    tone: "blue",
+  },
+];
+
+const creatorBenefits = [
+  "Free Website Setup",
+  "Professional Brand Presence",
+  "Selling & Engagement Tools",
+  "Website Management Options",
+];
+
+const plans = [
+  {
+    name: "Basic",
+    price: "₹999",
+    commission: "20% Commission",
+    features: [
+      "Personal Website Setup",
+      "Essential Website Tools",
+      "Basic Support",
+    ],
+  },
+  {
+    name: "Growth",
+    price: "₹1,999",
+    commission: "15% Commission",
+    popular: true,
+    features: [
+      "Advanced Website Features",
+      "Growth & Engagement Tools",
+      "Priority Support",
+    ],
+  },
+  {
+    name: "Premium",
+    price: "₹3,999",
+    commission: "10% Commission",
+    features: [
+      "All Advanced Features",
+      "Full Management Support",
+      "Dedicated Assistance",
+    ],
+  },
+];
+
+const paymentSteps = [
+  { step: "01", title: "Customer Payment", icon: ShoppingCart, tone: "teal" },
+  { step: "02", title: "Transaction Tracking", icon: FileSpreadsheet, tone: "blue" },
+  { step: "03", title: "Fee Disclosure", icon: Percent, tone: "indigo" },
+  { step: "04", title: "Creator Payout", icon: Wallet, tone: "green" },
+];
+
+export default function Business() {
+  const [authMode, setAuthMode] = useState(null);
+
+  return (
+    <main className="business-page">
+      <PageHero
+        eyebrowIcon={Briefcase}
+        eyebrow="Business Model"
+        title="A business model built to grow together."
+        description="A simple, transparent, and creator-friendly model that helps you build your online presence, grow your brand, and earn with Meevano."
+        actionLabel="View plans"
+        actionHref="#subscription-plans"
+        panelIcon={TrendingUp}
+        statusIcon={Handshake}
+        statusTitle="Transparent & aligned"
+        statusSubtitle="Clear pricing, zero hidden terms"
+      />
+
+      <section className="business-journey" id="business-model">
+        <div className="business-journey__inner">
+          <SectionHeading
+            eyebrow="How Meevano Works"
+            title="Four steps from setup to shared growth"
+            description="Everything is structured so creators and brands can launch quickly and scale with confidence."
+          />
+          <div className="business-journey__grid">
+            {creatorJourney.map(({ icon, title, description, tone }, index) => (
+              <div className="journey-item" key={title}>
+                <span className="journey-item__step">0{index + 1}</span>
+                <FeatureCard
+                  icon={icon}
+                  title={title}
+                  description={description}
+                  tone={tone}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="business-split">
+        <div className="business-split__inner">
+          <div className="business-panel">
+            <SectionHeading
+              eyebrow="Revenue Model"
+              title="Two ways Meevano earns"
+            />
+            <div className="business-panel__cards">
+              {revenueWays.map(({ icon, title, description, tone }) => (
+                <FeatureCard
+                  key={title}
+                  icon={icon}
+                  title={title}
+                  description={description}
+                  tone={tone}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="business-panel is-accent">
+            <div className="business-panel__badge">
+              <Gift size={20} aria-hidden="true" />
+              <span>Included Value</span>
+            </div>
+            <h3>What creators get</h3>
+            <p>
+              Every plan is built to give you a complete, credible presence
+              without technical overhead.
+            </p>
+            <ul className="creator-checklist">
+              {creatorBenefits.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="pricing-section" id="subscription-plans">
+        <div className="pricing-section__inner">
+          <SectionHeading
+            eyebrow="Subscription Plans"
+            title="Clear plans for every stage"
+            description="Choose the plan that fits your current stage, with transparent commission rates as you grow."
+            align="center"
+          />
+
+          <div className="pricing-grid">
+            {plans.map((plan) => (
+              <article
+                className={`pricing-card${plan.popular ? " is-popular" : ""}`}
+                key={plan.name}
+              >
+                {plan.popular && (
+                  <span className="pricing-card__badge">
+                    <Crown size={13} aria-hidden="true" />
+                    Most Popular
+                  </span>
+                )}
+                <h3>{plan.name}</h3>
+                <div className="pricing-card__price">
+                  <strong>{plan.price}</strong>
+                  <span>/month</span>
+                </div>
+                <div className="pricing-card__commission">{plan.commission}</div>
+
+                <ul>
+                  {plan.features.map((feat) => (
+                    <li key={feat}>
+                      <Check size={16} aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className={`btn ${plan.popular ? "btn-primary" : "btn-secondary"}`}
+                  onClick={() => setAuthMode("join")}
+                >
+                  <span>Get Started</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="payment-journey" aria-label="Payment Journey">
+        <div className="payment-journey__inner">
+          <SectionHeading
+            eyebrow="Payment Journey"
+            title="Transparent from checkout to payout"
+            align="center"
+          />
+          <div className="payment-steps">
+            {paymentSteps.map(({ step, title, icon: Icon, tone }) => (
+              <div className="payment-step" key={step}>
+                <span className="payment-step__num">Step {step}</span>
+                <div className={`payment-step__icon tone-${tone}`} aria-hidden="true">
+                  <Icon size={22} />
+                </div>
+                <h3>{title}</h3>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner
+        eyebrow="Partner with Meevano"
+        title="Build your online presence with Meevano"
+        description="Get your personal website, access powerful tools, and grow your brand with a clear and transparent business model."
+        email="joinmeevano@gmail.com"
+        actionLabel="Explore services"
+        actionHref="/services"
+      />
+
+      <AuthModal
+        mode={authMode}
+        onClose={() => setAuthMode(null)}
+        onSwitchMode={(next) => setAuthMode(next)}
+      />
+    </main>
+  );
+}

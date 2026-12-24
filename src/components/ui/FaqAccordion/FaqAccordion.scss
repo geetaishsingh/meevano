@@ -1,0 +1,52 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.ui-faq {
+  display: grid;
+  gap: 12px;
+
+  &__item {
+    @include card-surface(false);
+    overflow: hidden;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &.is-open {
+      border-color: var(--teal);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+
+    svg {
+      flex: 0 0 auto;
+      color: var(--teal-dark);
+      transition: transform var(--transition-fast);
+    }
+
+    &[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__answer {
+    margin: 0;
+    padding: 0 24px 20px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}

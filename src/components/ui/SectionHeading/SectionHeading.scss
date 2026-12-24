@@ -1,0 +1,51 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+.ui-section-heading {
+  max-width: 680px;
+  margin-bottom: 40px;
+
+  &.is-center {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    color: var(--teal-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 10px 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 3.8vw, 48px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+
+    em {
+      color: var(--teal-dark);
+      font-style: normal;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @include down($bp-sm) {
+    margin-bottom: 28px;
+
+    p {
+      font-size: 15px;
+    }
+  }
+}

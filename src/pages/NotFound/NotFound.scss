@@ -1,0 +1,53 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.not-found-page {
+  @include container($container-max);
+  min-height: 62vh;
+  display: grid;
+  place-items: center;
+  padding-block: 72px;
+
+  &__card {
+    @include card-surface(false);
+    max-width: 460px;
+    width: 100%;
+    padding: 40px 32px;
+    text-align: center;
+
+    span {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--teal-dark);
+    background: var(--mint);
+  }
+}

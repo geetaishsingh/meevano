@@ -1,0 +1,176 @@
+import {
+  Award,
+  CheckCircle2,
+  Eye,
+  GraduationCap,
+  Headset,
+  LockKeyhole,
+  Megaphone,
+  MessageSquareWarning,
+  ShieldCheck,
+  Store,
+  Tag,
+  UserRound,
+  Users,
+} from "lucide-react";
+import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
+import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
+import PageHero from "../../components/ui/PageHero/PageHero";
+import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import "./Trust.scss";
+
+const pillars = [
+  { icon: ShieldCheck, title: "Safe & secure", text: "Account safeguards and platform controls help protect every interaction.", tone: "teal" },
+  { icon: Eye, title: "Clear & transparent", text: "Straightforward policies explain how decisions are made and actions are handled.", tone: "blue" },
+  { icon: Award, title: "Built for reliability", text: "Consistent standards help creators and businesses collaborate with confidence.", tone: "green" },
+  { icon: Users, title: "Verified & genuine", text: "We promote authentic creators, businesses, and collaborations.", tone: "violet" },
+  { icon: LockKeyhole, title: "Privacy first", text: "We respect your privacy and keep your information confidential.", tone: "amber" },
+  { icon: Headset, title: "Dedicated support", text: "Our team is here to help whenever you need assistance.", tone: "teal" },
+];
+
+const protections = [
+  {
+    icon: LockKeyhole,
+    title: "Privacy by design",
+    text: "We collect only the information needed to operate and improve the platform, and use appropriate controls to keep it protected.",
+  },
+  {
+    icon: Users,
+    title: "Authentic communities",
+    text: "We use verification and review practices to discourage impersonation, spam, and misleading activity.",
+  },
+  {
+    icon: Headset,
+    title: "Human support",
+    text: "Specialist teams review sensitive reports and can guide users through account, payment, or safety issues.",
+  },
+];
+
+const audiences = [
+  { icon: UserRound, title: "Creators", className: "teal" },
+  { icon: Megaphone, title: "Influencers", className: "blue" },
+  { icon: GraduationCap, title: "Educators", className: "green" },
+  { icon: Store, title: "Businesses", className: "amber" },
+  { icon: Tag, title: "Brands", className: "violet" },
+];
+
+const reportingSteps = [
+  {
+    number: "1",
+    title: "Share what happened",
+    text: "Use the report button or email our safety team.",
+  },
+  {
+    number: "2",
+    title: "We review the context",
+    text: "A trained team assesses the report against our policies.",
+  },
+  {
+    number: "3",
+    title: "We take appropriate action",
+    text: "Outcomes may include guidance, safeguards, or account action.",
+  },
+];
+
+export default function Trust() {
+  return (
+    <main className="trust-page">
+      <PageHero
+        id="trust"
+        eyebrowIcon={ShieldCheck}
+        eyebrow="Trust & Safety"
+        title="Your trust is at the heart of Meevano."
+        description="We bring people and opportunities together through a platform designed for safety, transparency, and dependable collaboration."
+        actionLabel="Learn how we help"
+        actionHref="#reporting"
+        panelIcon={ShieldCheck}
+        statusIcon={CheckCircle2}
+        statusTitle="Protected by design"
+        statusSubtitle="Privacy & safety controls"
+      />
+
+      <section className="trust-overview" aria-label="Trust commitments">
+        {pillars.map(({ icon, title, text, tone }) => (
+          <FeatureCard
+            key={title}
+            icon={icon}
+            title={title}
+            description={text}
+            tone={tone}
+          />
+        ))}
+      </section>
+
+      <section className="trust-commitments">
+        <div className="trust-commitments__inner">
+          <SectionHeading
+            eyebrow="How we protect you"
+            title="Safety you can understand and trust"
+            description="Our approach combines thoughtful platform controls with clear processes and responsive people."
+          />
+          <div className="trust-commitments__grid">
+            {protections.map(({ icon: Icon, title, text }, index) => (
+              <article className="commitment-card" key={title}>
+                <div className="commitment-card__number">0{index + 1}</div>
+                <Icon size={30} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="trust-audiences">
+        <div className="trust-audiences__copy">
+          <span>Built for community</span>
+          <h2>One trusted place for many ways to grow</h2>
+        </div>
+        <div className="trust-audiences__grid">
+          {audiences.map(({ icon: Icon, title, className }) => (
+            <div className={`audience-card is-${className}`} key={title}>
+              <Icon size={26} aria-hidden="true" />
+              <span>{title}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="trust-reporting" id="reporting">
+        <div className="trust-reporting__inner">
+          <div className="trust-reporting__copy">
+            <span>Report responsibly</span>
+            <h2>If something doesn&apos;t feel right, tell us.</h2>
+            <p>
+              Reports are reviewed carefully. Please include relevant details,
+              such as usernames, links, dates, and screenshots, when safe to share.
+            </p>
+          </div>
+
+          <div className="trust-reporting__steps">
+            {reportingSteps.map(({ number, title, text }) => (
+              <div className="report-step" key={number}>
+                <span>{number}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner
+        id="contact"
+        icon={MessageSquareWarning}
+        title="Have a trust or safety concern?"
+        description="Our team takes every report seriously."
+        email="joinmeevano@gmail.com"
+        actionLabel="Report a concern"
+        actionHref="mailto:joinmeevano@gmail.com"
+        variant="slate"
+      />
+    </main>
+  );
+}

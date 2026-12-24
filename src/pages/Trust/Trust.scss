@@ -1,0 +1,236 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.trust-page {
+  width: 100%;
+
+  .trust-overview {
+    @include container($container-max);
+    margin-bottom: 84px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .trust-commitments {
+    padding-block: 80px;
+    background: var(--mint);
+
+    &__inner {
+      @include container($container-max);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .commitment-card {
+      @include card-surface(false);
+      position: relative;
+      padding: 28px;
+
+      &__number {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        color: var(--commitment-number);
+        font-family: var(--font-display);
+        font-size: 26px;
+      }
+
+      svg {
+        margin-bottom: 18px;
+        color: var(--teal-dark);
+      }
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  .trust-audiences {
+    @include container($container-max);
+    margin-block: 80px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 48px;
+
+    &__copy {
+      span {
+        color: var(--teal-dark);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 10px 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(32px, 3.6vw, 44px);
+        font-weight: 500;
+        line-height: 1.08;
+      }
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .audience-card {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 24px 12px;
+      border-radius: var(--radius-lg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--line);
+
+      &.is-teal { background: var(--mint); }
+      &.is-blue { background: var(--audience-blue); }
+      &.is-green { background: var(--audience-green); }
+      &.is-amber { background: var(--audience-amber); }
+      &.is-violet { background: var(--audience-violet); }
+    }
+  }
+
+  .trust-reporting {
+    padding-block: 80px;
+    color: var(--white);
+    background: var(--ink);
+
+    &__inner {
+      @include container($container-max);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    &__copy {
+      span {
+        color: var(--reporting-label);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 10px 0 16px;
+        font-family: var(--font-display);
+        font-size: clamp(32px, 3.6vw, 46px);
+        font-weight: 500;
+        line-height: 1.08;
+      }
+
+      p {
+        margin: 0;
+        color: var(--reporting-text);
+        line-height: 1.65;
+      }
+    }
+
+    &__steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .report-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px;
+      border: 1px solid rgba(var(--white-rgb), 0.14);
+      border-radius: var(--radius-lg);
+      background: var(--report-step-background);
+
+      > span {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--ink);
+        background: var(--hero-panel-end);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+        color: var(--reporting-text);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  @include down($bp-lg) {
+    .trust-overview,
+    .trust-commitments__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trust-audiences {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @include down($bp-md) {
+    .trust-audiences__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .trust-reporting__inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @include down($bp-sm) {
+    .trust-overview,
+    .trust-commitments__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trust-commitments,
+    .trust-reporting {
+      padding-block: 56px;
+    }
+
+    .trust-audiences {
+      margin-block: 56px;
+
+      &__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+}

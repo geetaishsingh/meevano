@@ -1,0 +1,42 @@
+.meevano-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+
+  &__mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 4px 10px rgba(13, 148, 136, 0.22));
+  }
+
+  &__wordmark {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  &.is-dark &__wordmark {
+    color: var(--ink);
+  }
+
+  &.is-light &__wordmark {
+    color: var(--white);
+  }
+
+  &.is-sm {
+    gap: 8px;
+
+    .meevano-logo__mark {
+      width: 28px;
+      height: 28px;
+    }
+
+    .meevano-logo__wordmark {
+      font-size: 17px;
+    }
+  }
+}

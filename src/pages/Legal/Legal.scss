@@ -1,0 +1,99 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/mixins" as *;
+
+.legal-page {
+  width: 100%;
+
+  .legal-policies {
+    padding-block: 80px;
+    background: var(--mint);
+
+    &__inner {
+      @include container($container-max);
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+  }
+
+  .compliance-banner {
+    @include container($container-max);
+    @include card-surface(false);
+    margin-block: 72px;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    gap: 44px;
+    padding: 36px 40px;
+
+    &__title {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--teal-dark);
+
+      span {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 4px 0 0;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 500;
+      }
+    }
+
+    p {
+      margin: 0;
+      padding-left: 44px;
+      border-left: 1px solid var(--line);
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+  }
+
+  @include down($bp-lg) {
+    .legal-policies__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include down($bp-md) {
+    .compliance-banner {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 28px 24px;
+
+      p {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+  }
+
+  @include down($bp-sm) {
+    .legal-policies {
+      padding-block: 56px;
+
+      &__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compliance-banner {
+      margin-block: 48px;
+      margin-inline: $container-pad-mobile;
+      width: calc(100% - #{$container-pad-mobile * 2});
+    }
+  }
+}
