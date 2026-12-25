@@ -6,10 +6,10 @@
 
   .trust-overview {
     @include container($container-max);
-    margin-bottom: 84px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
+    padding: 80px;
   }
 
   .trust-commitments {

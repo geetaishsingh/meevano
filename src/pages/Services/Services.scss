@@ -12,7 +12,7 @@
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    padding-block: 14px;
+    padding-block: 30px;
 
     &__inner {
       @include container($container-max);
