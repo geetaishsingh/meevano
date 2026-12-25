@@ -20,7 +20,9 @@ export default function MainLayout() {
   return (
     <>
       <Header />
-      <Outlet />
+      <div key={pathname} className="page-transition">
+        <Outlet />
+      </div>
       <Footer />
     </>
   );

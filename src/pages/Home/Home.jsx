@@ -26,6 +26,7 @@ import CapabilityShowcase from "../../components/ui/CapabilityShowcase/Capabilit
 import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FaqAccordion from "../../components/ui/FaqAccordion/FaqAccordion";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
+import HeroBackdrop from "../../components/ui/HeroBackdrop/HeroBackdrop";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
 import "./Home.scss";
@@ -141,16 +142,16 @@ export default function Home() {
         <div className="home-hero__inner">
           <div className="home-hero__copy">
             <span className="home-hero__kicker">
-              <Sparkles size={14} aria-hidden="true" />
-              Beyond Websites · Complete Digital Management
+              Your Digital Growth Partner
             </span>
             <h1>
-              You focus on your business. <em>We take care</em> of your digital world.
+              You focus on your business. We take care of your{" "}
+              <em>digital world.</em>
             </h1>
             <p>
               Meevano is a fully managed digital presence and business growth
-              company—handling planning, UI/UX design, development, hosting,
-              security, leads, and ongoing management so you never have to.
+              company—handling websites, branding, development, hosting,
+              security, leads and ongoing management so you never have to.
             </p>
             <div className="home-hero__actions">
               <SmartLink className="btn btn-primary" to="/services">
@@ -158,24 +159,25 @@ export default function Home() {
                 <ArrowRight size={17} aria-hidden="true" />
               </SmartLink>
               <SmartLink className="btn btn-secondary" to="/business">
-                <span>How We Partner</span>
+                <span>How We Work</span>
               </SmartLink>
             </div>
             <div className="home-hero__checks">
-              <span><Check size={15} aria-hidden="true" />UI/UX &amp; Development</span>
-              <span><Check size={15} aria-hidden="true" />Hosting &amp; Servers</span>
-              <span><Check size={15} aria-hidden="true" />Security &amp; Backups</span>
-              <span><Check size={15} aria-hidden="true" />Leads &amp; Growth</span>
+              <span><Zap size={15} aria-hidden="true" />Fully Managed</span>
+              <span><ShieldCheck size={15} aria-hidden="true" />Secure &amp; Reliable</span>
+              <span><TrendingUp size={15} aria-hidden="true" />Growth Focused</span>
             </div>
           </div>
 
           <div className="hero-stage" aria-label="Meevano studio preview">
+            <HeroBackdrop className="hero-stage__m" />
+
             <div className="hero-browser">
               <div className="hero-browser__bar">
                 <div className="dots"><i /><i /><i /></div>
                 <div className="address">
                   <Globe size={12} aria-hidden="true" />
-                  <span>meevano.studio/your-brand</span>
+                  <span>meevano.studio</span>
                 </div>
                 <span className="status-dot" />
               </div>
@@ -184,60 +186,70 @@ export default function Home() {
                 <div className="preview-header">
                   <div className="preview-avatar">M</div>
                   <div>
-                    <strong>Digital Presence Workspace</strong>
-                    <span>Web · Brand · SEO · CRM</span>
+                    <strong>Meevano</strong>
+                    <span>Digital Presence Workspace</span>
                   </div>
                   <span className="preview-badge">Active</span>
                 </div>
 
                 <div className="preview-grid">
+                  <div className="preview-card">
+                    <span>Website Visitors</span>
+                    <strong>24,580</strong>
+                    <em>+12%</em>
+                  </div>
+                  <div className="preview-card">
+                    <span>Leads</span>
+                    <strong>3,420</strong>
+                    <em>+14%</em>
+                  </div>
                   <div className="preview-card is-gradient">
-                    <Monitor size={18} />
-                    <strong>Website Studio</strong>
-                    <span>Desktop &amp; mobile ready</span>
-                  </div>
-                  <div className="preview-card">
-                    <Palette size={18} />
-                    <strong>Brand Kit</strong>
-                    <span>Colors &amp; typography</span>
-                  </div>
-                  <div className="preview-card">
-                    <TrendingUp size={18} />
-                    <strong>SEO &amp; Speed</strong>
-                    <span>Structured growth</span>
+                    <span>Growth</span>
+                    <strong>+56%</strong>
+                    <div className="mini-bars" aria-hidden="true">
+                      <span style={{ height: "42%" }} />
+                      <span style={{ height: "64%" }} />
+                      <span style={{ height: "88%" }} />
+                      <span style={{ height: "100%" }} />
+                    </div>
                   </div>
                 </div>
 
                 <div className="preview-chart">
-                  <div className="preview-chart__head">
-                    <span>Audience &amp; Engagement</span>
-                    <strong>Connected Channels</strong>
-                  </div>
-                  <div className="chart-bars">
-                    <span style={{ height: "38%" }} />
-                    <span style={{ height: "58%" }} />
-                    <span style={{ height: "46%" }} />
-                    <span style={{ height: "78%" }} />
-                    <span className="is-peak" style={{ height: "92%" }} />
-                    <span style={{ height: "68%" }} />
-                  </div>
+                  <svg viewBox="0 0 360 88" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#146c70" stopOpacity="0.62" />
+                        <stop offset="100%" stopColor="#4ec2be" stopOpacity="0.06" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,74 C38,68 58,42 96,46 C134,50 156,28 196,34 C236,40 264,18 304,22 C330,25 346,12 360,8 L360,88 L0,88 Z"
+                      fill="url(#heroWaveGrad)"
+                    />
+                    <path
+                      d="M0,74 C38,68 58,42 96,46 C134,50 156,28 196,34 C236,40 264,18 304,22 C330,25 346,12 360,8"
+                      fill="none"
+                      stroke="#146c70"
+                      strokeWidth="2.5"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
 
             <div className="hero-float is-top" aria-hidden="true">
-              <div className="float-icon is-indigo"><Palette size={18} /></div>
+              <div className="float-icon is-indigo"><Users size={17} /></div>
               <div>
                 <strong>Personal Branding</strong>
-                <span>Identity &amp; portfolio</span>
               </div>
             </div>
 
             <div className="hero-float is-bottom" aria-hidden="true">
-              <div className="float-icon is-emerald"><ShieldCheck size={18} /></div>
+              <div className="float-icon is-teal-circle"><ArrowUpRight size={18} /></div>
               <div>
-                <strong>Managed &amp; Secure</strong>
-                <span>Hosting, SSL &amp; backups</span>
+                <strong>Your Brand</strong>
+                <span>Online &amp; Growing</span>
               </div>
             </div>
           </div>

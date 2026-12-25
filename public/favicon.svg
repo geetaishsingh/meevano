@@ -1,11 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 36" fill="none">
   <defs>
-    <linearGradient id="meevano-fav" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="50%" stop-color="#0d9488"/>
-      <stop offset="100%" stop-color="#6366f1"/>
+    <linearGradient id="fav-dark" x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#046a6e"/>
+      <stop offset="100%" stop-color="#014d51"/>
+    </linearGradient>
+    <linearGradient id="fav-fold" x1="7" y1="7" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#036468"/>
+      <stop offset="100%" stop-color="#014347"/>
+    </linearGradient>
+    <linearGradient id="fav-mint" x1="5" y1="30" x2="35" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08bfa6"/>
+      <stop offset="50%" stop-color="#45efc9"/>
+      <stop offset="100%" stop-color="#85ffe4"/>
     </linearGradient>
   </defs>
-  <rect width="36" height="36" rx="10" fill="url(#meevano-fav)"/>
-  <path d="M9 25V11h3.6l5.4 7.8 5.4-7.8H27v14h-3.2v-8.3l-4.5 6.4h-2.6l-4.5-6.4V25H9z" fill="#ffffff"/>
+  <line x1="7" y1="7" x2="7" y2="29" stroke="url(#fav-dark)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7.5" y1="7.5" x2="29.5" y2="27.5" stroke="url(#fav-fold)" stroke-width="7.4" stroke-linecap="round"/>
+  <line x1="33" y1="7" x2="33" y2="29" stroke="url(#fav-dark)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="7" y1="29" x2="33" y2="7" stroke="url(#fav-mint)" stroke-width="8" stroke-linecap="round"/>
 </svg>

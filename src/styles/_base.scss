@@ -12,6 +12,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
+
+  @media (min-width: 1024px) {
+    zoom: 0.9;
+  }
 }
 
 html,
@@ -37,6 +41,10 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+
+  @media (min-width: 1024px) {
+    min-height: calc(100vh / 0.9);
+  }
 }
 
 main {
@@ -56,9 +64,22 @@ a {
   @include focus-ring;
 }
 
-button {
+button,
+[role="button"] {
   font-family: inherit;
   @include focus-ring;
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    color var(--transition-base),
+    opacity var(--transition-base),
+    filter var(--transition-base);
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
 }
 
 h1,
@@ -76,26 +97,35 @@ p {
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 0 20px;
-  border-radius: var(--radius-sm);
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    transform var(--transition-fast),
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast),
-    color var(--transition-fast);
+    transform var(--transition-base),
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    color var(--transition-base),
+    filter var(--transition-base);
+
+  svg {
+    transition: transform var(--transition-base);
+  }
 
   &:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+
+    svg:last-child {
+      transform: translateX(3px);
+    }
   }
 
   &:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.98);
   }
 }
 
@@ -166,6 +196,26 @@ p {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  flex: 1 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: opacity, transform;
+  animation: page-enter 420ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

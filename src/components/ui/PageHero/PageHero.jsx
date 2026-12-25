@@ -1,4 +1,12 @@
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
+import HeroBackdrop from "../HeroBackdrop/HeroBackdrop";
 import SmartLink from "../SmartLink/SmartLink";
 import "./PageHero.scss";
 
@@ -41,47 +49,63 @@ export default function PageHero({
               <ArrowRight size={17} aria-hidden="true" />
             </SmartLink>
           )}
+          <ul className="ui-page-hero__checks" aria-label="Meevano benefits">
+            <li><Zap size={15} aria-hidden="true" />Fully Managed</li>
+            <li><ShieldCheck size={15} aria-hidden="true" />Secure &amp; Reliable</li>
+            <li><TrendingUp size={15} aria-hidden="true" />Growth Focused</li>
+          </ul>
         </div>
 
         <div className="ui-page-hero__showcase" aria-hidden="true">
-          <div className="ui-page-hero__glow" />
+          <HeroBackdrop className="ui-page-hero__m" />
 
           <div className="hero-deck">
             <div className="hero-deck__main">
-              <div className="hero-deck__top">
-                <span className="hero-deck__tag">
-                  <Sparkles size={12} />
-                  {eyebrow}
-                </span>
+              <div className="hero-deck__bar">
+                <div className="dots"><i /><i /><i /></div>
+                <span className="hero-deck__url">meevano.studio</span>
                 <span className="hero-deck__pulse" />
               </div>
 
-              <div className="hero-deck__emblem">
-                {PanelIcon && <PanelIcon size={30} strokeWidth={1.75} />}
-              </div>
+              <div className="hero-deck__body">
+                <div className="hero-deck__head">
+                  <div className="hero-deck__emblem">
+                    {PanelIcon && <PanelIcon size={24} strokeWidth={1.85} />}
+                  </div>
+                  <div className="hero-deck__title">
+                    <strong>{statusTitle || eyebrow}</strong>
+                    <span>{statusSubtitle || "Complete Digital Management"}</span>
+                  </div>
+                </div>
 
-              <div className="hero-deck__title">
-                <strong>{statusTitle || eyebrow}</strong>
-                <span>{statusSubtitle || "Complete Digital Management"}</span>
+                <div className="hero-deck__tiles">
+                  {highlights.map((item) => (
+                    <div
+                      className={`deck-tile tone-${item.tone}`}
+                      key={item.label}
+                    >
+                      <span>{item.label}</span>
+                      <strong>{item.value}</strong>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="hero-deck__tiles">
-              {highlights.map((item, idx) => (
-                <div
-                  className={`deck-tile tone-${item.tone} is-pos-${idx + 1}`}
-                  key={item.label}
-                >
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
-                </div>
-              ))}
+            <div className="hero-deck__float-top">
+              <Sparkles size={13} />
+              <span>{eyebrow}</span>
             </div>
 
             {statusTitle && (
               <div className="hero-deck__badge">
-                <StatusIcon size={16} />
-                <span>Meevano Managed</span>
+                <span className="badge-icon">
+                  <StatusIcon size={16} />
+                </span>
+                <div>
+                  <strong>Meevano Managed</strong>
+                  <span>Active &amp; Monitored</span>
+                </div>
               </div>
             )}
           </div>

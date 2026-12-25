@@ -9,86 +9,88 @@ $bp-md: 768px;
 $bp-sm: 560px;
 
 // Container
-$container-max: 1180px;
+$container-max: 1450px;
 $container-pad-desktop: 32px;
 $container-pad-mobile: 20px;
 
 // Tone palette for icon badges & cards (single source of truth)
 $tones: (
-  "teal": (#167a78, #e0f0ee),
-  "blue": (#236fa0, #e1eef7),
-  "green": (#217a58, #e0f0e8),
-  "violet": (#6d4d99, #ece7f4),
-  "amber": (#8f6219, #f6edd4),
-  "orange": (#9b6428, #f5e8d8),
-  "pink": (#9e4a6a, #f5e3ea),
-  "cyan": (#167487, #dff0f4),
-  "purple": (#6b4c9a, #ece6f5),
-  "indigo": (#5b5bd6, #ededfc),
-  "yellow": (#8a6714, #f7efd2),
+  "teal": (#145c61, #dfeff0),
+  "blue": (#266480, #e1eef4),
+  "green": (#1e7058, #e0efe8),
+  "violet": (#6d5285, #eee7f3),
+  "amber": (#926622, #f5ecd6),
+  "orange": (#9c612b, #f5e8da),
+  "pink": (#9e5464, #f4e3e6),
+  "cyan": (#1a6c7a, #dfeff2),
+  "purple": (#6e5185, #eee7f2),
+  "indigo": (#65588a, #ece8f4),
+  "yellow": (#8c6a1c, #f6eed5),
 );
 
 :root {
-  // Brand & Neutrals
-  --ink: #0b212c;
-  --ink-rgb: 11, 33, 44;
-  --ink-deep: #07161d;
-  --ink-soft: #475f6b;
-  --ink-muted: #6e838c;
-  --teal: #0d9488;
-  --teal-rgb: 13, 148, 136;
-  --teal-dark: #0f766e;
-  --teal-bright: #06b6d4;
-  --mint: #e8faf7;
-  --mint-soft: #f2fcfb;
-  --line: #d4ebe7;
-  --line-strong: #b6ddd7;
+  // Brand & Neutrals (Misty Seafoam, Ice-Blue & Deep Pine Teal)
+  --ink: #0d282c;
+  --ink-rgb: 13, 40, 44;
+  --ink-deep: #081c1f;
+  --ink-soft: #466166;
+  --ink-muted: #6c8589;
+  --teal: #196d72;
+  --teal-rgb: 25, 109, 114;
+  --teal-dark: #10454a;
+  --teal-bright: #2d8e91;
+  --mint: #e1f0f0;
+  --mint-soft: #f0f7f7;
+  --line: #d6e6e7;
+  --line-strong: #b9d3d5;
   --white: #ffffff;
   --white-rgb: 255, 255, 255;
 
-  // Expressive Accents & Gradients (Aqua, Teal & Electric Indigo)
-  --accent-indigo: #6366f1;
-  --accent-indigo-dark: #4f46e5;
-  --accent-indigo-soft: #eef2ff;
-  --accent-amber: #d97706;
-  --accent-amber-soft: #fef3c7;
-  --accent-rose: #e11d48;
-  --accent-rose-soft: #ffe4e6;
-  --accent-emerald: #059669;
-  --accent-emerald-soft: #d1fae5;
+  // Soft Pastel & Slate Accents
+  --accent-indigo: #6f5b95;
+  --accent-indigo-dark: #564479;
+  --accent-indigo-soft: #eeeaf5;
+  --accent-amber: #9c6b21;
+  --accent-amber-soft: #f6ecd5;
+  --accent-rose: #a85060;
+  --accent-rose-soft: #f5e2e5;
+  --accent-emerald: #1e7863;
+  --accent-emerald-soft: #dff0ea;
 
-  --grad-hero: radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.16), transparent 44%),
-    radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.14), transparent 42%),
-    linear-gradient(180deg, #edfcf9 0%, #ffffff 100%);
-  --grad-dark: linear-gradient(135deg, #0b212c 0%, #0f4c5c 52%, #0d9488 100%);
-  --grad-accent: linear-gradient(135deg, #0d9488 0%, #06b6d4 45%, #6366f1 100%);
-  --grad-purple-cta: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%);
-  --grad-card-mint: linear-gradient(145deg, #ffffff 0%, #e7faf6 100%);
-  --grad-card-indigo: linear-gradient(145deg, #f5f7ff 0%, #e0e7ff 100%);
-  --grad-card-amber: linear-gradient(145deg, #fffcf2 0%, #fef3c7 100%);
-  --grad-card-rose: linear-gradient(145deg, #fff5f7 0%, #ffe4e6 100%);
+  --grad-hero: radial-gradient(circle at 82% 28%, rgba(72, 184, 182, 0.14), transparent 46%),
+    radial-gradient(circle at 14% 20%, rgba(168, 220, 220, 0.22), transparent 48%),
+    linear-gradient(180deg, #f2f8f8 0%, #ffffff 100%);
+  --grad-dark: radial-gradient(circle at 82% 20%, rgba(168, 216, 214, 0.24), transparent 44%),
+    radial-gradient(circle at 18% 85%, rgba(45, 130, 134, 0.28), transparent 48%),
+    linear-gradient(135deg, #09252a 0%, #10454a 52%, #1d6b70 100%);
+  --grad-accent: linear-gradient(135deg, #0e676c 0%, #1d8a8e 52%, #3fb5b2 100%);
+  --grad-purple-cta: linear-gradient(135deg, #092328 0%, #103a40 100%);
+  --grad-card-mint: linear-gradient(145deg, #ffffff 0%, #e5f3f3 100%);
+  --grad-card-indigo: linear-gradient(145deg, #ffffff 0%, #efeaf5 100%);
+  --grad-card-amber: linear-gradient(145deg, #ffffff 0%, #f5edd9 100%);
+  --grad-card-rose: linear-gradient(145deg, #ffffff 0%, #f6e7e5 100%);
 
   // Surfaces
-  --page-background: #fafcfb;
+  --page-background: #f7fbfb;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-  --hero-panel-start: #eff7f5;
-  --hero-panel-end: #dcebea;
+  --hero-panel-start: #eef7f7;
+  --hero-panel-end: #cfe8e7;
 
   // Semantic & Accents
-  --status-green: #257a62;
-  --commitment-number: #9bb1b5;
-  --audience-blue: #dde8ef;
-  --audience-green: #dfebe2;
-  --audience-amber: #f2ead8;
-  --audience-violet: #e8e4ef;
-  --reporting-label: #9dc9c7;
-  --reporting-text: #c6d4d8;
-  --report-step-background: #2b5a66;
+  --status-green: #1e7863;
+  --commitment-number: #92afb3;
+  --audience-blue: #ddeaf0;
+  --audience-green: #dfede6;
+  --audience-amber: #f3ebd9;
+  --audience-violet: #eae4ef;
+  --reporting-label: #a6cfd1;
+  --reporting-text: #cde0e1;
+  --report-step-background: #22595f;
 
   // Typography
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   // Radii
   --radius-sm: 8px;

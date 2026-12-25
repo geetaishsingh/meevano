@@ -7,12 +7,12 @@
   z-index: 50;
   width: 100%;
   color: var(--ink);
-  background: rgba(var(--white-rgb), 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 
   &__inner {
-    @include container(1240px);
+    @include container(1450px);
     height: 76px;
     display: flex;
     align-items: center;
@@ -41,8 +41,9 @@
       font-weight: 600;
       white-space: nowrap;
       transition:
-        background-color var(--transition-fast),
-        color var(--transition-fast);
+        background-color var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base);
 
       &:hover {
         color: var(--ink);
@@ -50,8 +51,8 @@
       }
 
       &[aria-current="page"] {
-        color: var(--teal-dark);
-        background: var(--mint);
+        color: var(--ink);
+        background: #bfe7e4;
         font-weight: 700;
       }
     }
@@ -73,11 +74,11 @@
     color: var(--white);
     font-size: 13px;
     font-weight: 700;
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.28);
+    box-shadow: 0 6px 18px rgba(var(--ink-rgb), 0.18);
 
     &:hover {
       filter: brightness(1.06);
-      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.36);
+      box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.24);
     }
   }
 
