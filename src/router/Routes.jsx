@@ -1,12 +1,14 @@
+import { lazy } from "react";
 import { createBrowserRouter, RouterProvider, useRouteError } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
-import Business from "../pages/Business/Business";
-import Home from "../pages/Home/Home";
-import Information from "../pages/Information/Information";
-import Legal from "../pages/Legal/Legal";
-import NotFound from "../pages/NotFound/NotFound";
-import Services from "../pages/Services/Services";
-import Trust from "../pages/Trust/Trust";
+
+const Business = lazy(() => import("../pages/Business/Business"));
+const Home = lazy(() => import("../pages/Home/Home"));
+const Information = lazy(() => import("../pages/Information/Information"));
+const Legal = lazy(() => import("../pages/Legal/Legal"));
+const NotFound = lazy(() => import("../pages/NotFound/NotFound"));
+const Services = lazy(() => import("../pages/Services/Services"));
+const Trust = lazy(() => import("../pages/Trust/Trust"));
 
 function RouteError() {
   const error = useRouteError();

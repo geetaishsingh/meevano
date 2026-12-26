@@ -1,0 +1,251 @@
+@use "../../../styles/tokens" as *;
+@use "../../../styles/mixins" as *;
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ui-page-skeleton {
+  .skeleton-block {
+    display: block;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(
+      90deg,
+      var(--mint) 0%,
+      var(--mint-soft) 45%,
+      var(--mint) 90%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+
+  &__hero {
+    background: var(--grad-hero);
+    border-bottom: 1px solid var(--line);
+  }
+
+  &__hero-inner {
+    @include container($container-max);
+    min-height: 480px;
+    padding-block: 64px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 52px;
+
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-block: 48px;
+    }
+  }
+
+  &__copy {
+    max-width: 580px;
+    display: grid;
+    gap: 14px;
+
+    .skeleton-pill {
+      width: 148px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    .skeleton-title {
+      width: 100%;
+      height: 48px;
+      border-radius: var(--radius-md);
+
+      &.is-short {
+        width: 72%;
+        margin-bottom: 6px;
+      }
+    }
+
+    .skeleton-text {
+      width: 94%;
+      height: 16px;
+
+      &.is-medium {
+        width: 68%;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+
+    .skeleton-btn {
+      width: 156px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+
+      &.is-secondary {
+        width: 132px;
+      }
+    }
+  }
+
+  &__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+
+    .skeleton-chip {
+      width: 112px;
+      height: 16px;
+      border-radius: var(--radius-pill);
+    }
+  }
+
+  &__panel {
+    @include card-surface();
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+    display: grid;
+    gap: 24px;
+
+    @include down($bp-lg) {
+      justify-self: stretch;
+      max-width: 100%;
+    }
+  }
+
+  &__panel-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .skeleton-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      flex: 0 0 auto;
+    }
+  }
+
+  &__panel-meta {
+    flex: 1;
+    display: grid;
+    gap: 8px;
+
+    .skeleton-line {
+      width: 65%;
+      height: 18px;
+
+      &.is-short {
+        width: 45%;
+        height: 14px;
+      }
+    }
+  }
+
+  &__panel-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    @include down($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+
+    .skeleton-tile {
+      height: 76px;
+      border-radius: var(--radius-md);
+    }
+  }
+
+  &__section {
+    padding-block: 64px;
+  }
+
+  &__section-inner {
+    @include container($container-max);
+    display: grid;
+    gap: 36px;
+  }
+
+  &__section-head {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+
+    .skeleton-pill {
+      width: 120px;
+      height: 20px;
+      border-radius: var(--radius-pill);
+    }
+
+    .skeleton-heading {
+      width: min(420px, 90%);
+      height: 36px;
+      border-radius: var(--radius-md);
+    }
+
+    .skeleton-text.is-short {
+      width: min(320px, 75%);
+      height: 16px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+
+    @include down($bp-lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include down($bp-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    @include card-surface();
+    padding: 24px;
+    display: grid;
+    gap: 12px;
+
+    .skeleton-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      margin-bottom: 4px;
+    }
+
+    .skeleton-line {
+      width: 60%;
+      height: 20px;
+    }
+
+    .skeleton-text {
+      width: 100%;
+      height: 14px;
+
+      &.is-short {
+        width: 78%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-page-skeleton .skeleton-block {
+    animation: none;
+  }
+}

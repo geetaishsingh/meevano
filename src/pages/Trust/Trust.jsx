@@ -79,7 +79,11 @@ export default function Trust() {
         id="trust"
         eyebrowIcon={ShieldCheck}
         eyebrow="Trust & Safety"
-        title="Your trust is at the heart of Meevano."
+        title={
+          <>
+            Your trust is at the heart of <em>Meevano.</em>
+          </>
+        }
         description="We bring people and opportunities together through a platform designed for safety, transparency, and dependable collaboration."
         actionLabel="Learn how we help"
         actionHref="#reporting"

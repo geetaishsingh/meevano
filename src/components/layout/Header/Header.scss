@@ -75,10 +75,23 @@
     font-size: 13px;
     font-weight: 700;
     box-shadow: 0 6px 18px rgba(var(--ink-rgb), 0.18);
+    transition:
+      background var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+
+    svg {
+      transition: transform var(--transition-fast);
+    }
 
     &:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 8px 22px rgba(var(--ink-rgb), 0.24);
+      background: var(--grad-accent);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(var(--teal-rgb), 0.32);
+
+      svg {
+        transform: translateX(3px);
+      }
     }
   }
 

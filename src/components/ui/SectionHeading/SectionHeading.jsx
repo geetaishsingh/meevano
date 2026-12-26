@@ -1,8 +1,6 @@
 import "./SectionHeading.scss";
 
-/**
- * Consistent section header with optional eyebrow, display title, and subtitle.
- */
+
 export default function SectionHeading({
   eyebrow,
   title,

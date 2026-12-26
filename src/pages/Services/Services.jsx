@@ -125,7 +125,11 @@ export default function Services() {
       <PageHero
         eyebrowIcon={Grid2X2}
         eyebrow="Our Services"
-        title="Beyond websites. Complete digital management."
+        title={
+          <>
+            Beyond websites. Complete <em>digital management.</em>
+          </>
+        }
         description="From UI/UX design, development, domains, hosting, and server management to SEO, product listings, and CRM—we manage your entire digital ecosystem."
         actionLabel="Browse catalog"
         actionHref="#service-catalog"

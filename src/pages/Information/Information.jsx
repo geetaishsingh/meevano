@@ -91,7 +91,11 @@ export default function Information() {
       <PageHero
         eyebrowIcon={Headset}
         eyebrow="Information & support"
-        title="Help when you need it."
+        title={
+          <>
+            <em>Help</em> when you need it.
+          </>
+        }
         description="Find clear answers, explore practical resources, and connect with the right team to get the support you need. We're here to make your Meevano experience simple, smooth, and hassle-free."
         actionLabel="Explore support"
         actionHref="#support-options"

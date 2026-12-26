@@ -35,7 +35,11 @@ export default function Legal() {
       <PageHero
         eyebrowIcon={Scale}
         eyebrow="Legal"
-        title="Clear information. Fair expectations."
+        title={
+          <>
+            Clear information. <em>Fair expectations.</em>
+          </>
+        }
         description="Understand the policies that keep Meevano safe, transparent, and dependable for everyone."
         actionLabel="Explore policies"
         actionHref="#legal-policies"

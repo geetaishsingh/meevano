@@ -121,7 +121,12 @@ export default function Business() {
       <PageHero
         eyebrowIcon={Briefcase}
         eyebrow="Business Model"
-        title="You focus on your business. We take care of your digital world."
+        title={
+          <>
+            You focus on your business. We take care of your{" "}
+            <em>digital world.</em>
+          </>
+        }
         description="A flexible, managed-service model combining subscription plans and mutually agreed commission arrangements—so businesses and creators grow without technical overhead."
         actionLabel="View plans"
         actionHref="#subscription-plans"
