@@ -3,36 +3,51 @@ import SmartLink from "../SmartLink/SmartLink";
 import "./FeatureCard.scss";
 
 /**
- * Reusable card for support options, legal policies, trust pillars, and services.
- * Renders as a link when `href` is provided, otherwise as a static article.
+ * Reusable visual card for services, support options, legal policies, and trust pillars.
+ * Supports an optional `image` header and tone-matched ambient gradient styling.
  */
 export default function FeatureCard({
   icon: Icon,
   title,
   description,
   href,
+  image,
   tone = "teal",
   layout = "row",
   showArrow = Boolean(href),
 }) {
   const content = (
     <>
-      {Icon && (
-        <div className={`ui-feature-card__icon tone-${tone}`} aria-hidden="true">
-          <Icon size={24} />
+      {image && (
+        <div className="ui-feature-card__media">
+          <img src={image} alt={title} loading="lazy" />
+          <div className="ui-feature-card__media-scrim" aria-hidden="true" />
+          {Icon && (
+            <div className={`ui-feature-card__icon is-floating tone-${tone}`} aria-hidden="true">
+              <Icon size={20} />
+            </div>
+          )}
         </div>
       )}
-      <div className="ui-feature-card__body">
-        <h3>{title}</h3>
-        {description && <p>{description}</p>}
+
+      <div className="ui-feature-card__inner">
+        {!image && Icon && (
+          <div className={`ui-feature-card__icon tone-${tone}`} aria-hidden="true">
+            <Icon size={22} />
+          </div>
+        )}
+        <div className="ui-feature-card__body">
+          <h3>{title}</h3>
+          {description && <p>{description}</p>}
+        </div>
+        {showArrow && (
+          <ArrowRight className="ui-feature-card__arrow" size={18} aria-hidden="true" />
+        )}
       </div>
-      {showArrow && (
-        <ArrowRight className="ui-feature-card__arrow" size={18} aria-hidden="true" />
-      )}
     </>
   );
 
-  const classes = `ui-feature-card is-${layout}`;
+  const classes = `ui-feature-card is-${layout} tone-accent-${tone}${image ? " has-media" : ""}`;
 
   if (href) {
     return (

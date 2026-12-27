@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Activity,
   BarChart3,
@@ -112,8 +112,34 @@ const categories = [
   },
 ];
 
+const serviceImages = [
+  "/images/hero-creator.jpg",
+  "/images/hero-studio.jpg",
+  "/images/hero-business.jpg",
+  "/images/showcase-commerce.jpg",
+  "/images/showcase-brand.jpg",
+  "/images/showcase-analytics.jpg",
+  "/images/showcase-mobile.jpg",
+  "/images/banner-team.jpg",
+  "/images/feature-handshake.jpg",
+];
+
 export default function Services() {
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const catalogTopRef = useRef(null);
+
+  const handleCategorySelect = (categoryId) => {
+    setSelectedCategory(categoryId);
+    window.requestAnimationFrame(() => {
+      if (!catalogTopRef.current) return;
+      const headerOffset = window.innerWidth <= 768 ? 68 : 148;
+      const top =
+        catalogTopRef.current.getBoundingClientRect().top +
+        window.scrollY -
+        headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    });
+  };
 
   const visibleCategories =
     selectedCategory === "all"
@@ -123,6 +149,7 @@ export default function Services() {
   return (
     <main className="services-page">
       <PageHero
+        image="/images/hero-studio.jpg"
         eyebrowIcon={Grid2X2}
         eyebrow="Our Services"
         title={
@@ -144,7 +171,11 @@ export default function Services() {
         ]}
       />
 
-      <section className="services-filter-bar" id="service-catalog" aria-label="Filter service categories">
+      <section
+        className="services-filter-bar"
+        id="service-catalog"
+        aria-label="Filter service categories"
+      >
         <div className="services-filter-bar__inner">
           <div className="services-filter-bar__pills" role="tablist" aria-label="Service categories">
             <button
@@ -152,7 +183,7 @@ export default function Services() {
               role="tab"
               aria-selected={selectedCategory === "all"}
               className={`filter-pill${selectedCategory === "all" ? " is-active" : ""}`}
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => handleCategorySelect("all")}
             >
               All Services (27)
             </button>
@@ -163,7 +194,7 @@ export default function Services() {
                 role="tab"
                 aria-selected={selectedCategory === cat.id}
                 className={`filter-pill${selectedCategory === cat.id ? " is-active" : ""}`}
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => handleCategorySelect(cat.id)}
               >
                 {cat.label} ({cat.items.length})
               </button>
@@ -172,6 +203,7 @@ export default function Services() {
         </div>
       </section>
 
+      <div ref={catalogTopRef} />
       {visibleCategories.map((category) => (
         <section
           className={`services-category ${category.surface}`}
@@ -186,13 +218,14 @@ export default function Services() {
               description={category.description}
             />
             <div className="services-category__grid">
-              {category.items.map(({ icon, title, description, tone }) => (
+              {category.items.map(({ icon, title, description, tone }, itemIndex) => (
                 <FeatureCard
                   key={title}
                   icon={icon}
                   title={title}
                   description={description}
                   tone={tone}
+                  image={serviceImages[(categories.indexOf(category) * 3 + itemIndex) % serviceImages.length]}
                 />
               ))}
             </div>

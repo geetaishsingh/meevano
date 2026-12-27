@@ -15,12 +15,14 @@ import {
   TrendingUp,
   UserPlus,
   Wallet,
+  X,
 } from "lucide-react";
 import AuthModal from "../../components/ui/AuthModal/AuthModal";
 import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import { editorialImages } from "../../utils/visualImages";
 import "./Business.scss";
 
 const creatorJourney = [
@@ -72,36 +74,59 @@ const creatorBenefits = [
   "Website Management Options",
 ];
 
+const allPlanFeatures = [
+  "Website Setup",
+  "Basic Maintenance",
+  "Complete Website Management",
+  "Customer Inquiry Management",
+  "Traffic Monitoring & Analysis",
+  "SEO & Performance Optimization",
+  "Hosting & Deployment",
+  "Domain Management & SSL Security",
+  "Technical Management",
+  "Server Monitoring",
+];
+
 const plans = [
   {
     name: "Basic",
-    price: "₹999",
+    price: "₹2,999",
     commission: "20% Commission",
     features: [
-      "Personal Website Setup",
-      "Essential Website Tools",
-      "Basic Support",
+      "Website Setup",
+      "Basic Maintenance",
+      "Complete Website Management",
     ],
   },
   {
     name: "Growth",
-    price: "₹1,999",
-    commission: "15% Commission",
+    price: "₹6,999",
+    commission: "10% Commission",
     popular: true,
     features: [
-      "Advanced Website Features",
-      "Growth & Engagement Tools",
-      "Priority Support",
+      "Website Setup",
+      "Basic Maintenance",
+      "Complete Website Management",
+      "Customer Inquiry Management",
+      "Traffic Monitoring & Analysis",
+      "SEO & Performance Optimization",
     ],
   },
   {
     name: "Premium",
-    price: "₹3,999",
-    commission: "10% Commission",
+    price: "₹9,999",
+    commission: "5% Commission",
     features: [
-      "All Advanced Features",
-      "Full Management Support",
-      "Dedicated Assistance",
+      "Website Setup",
+      "Basic Maintenance",
+      "Complete Website Management",
+      "Hosting & Deployment",
+      "Customer Inquiry Management",
+      "Traffic Monitoring & Analysis",
+      "SEO & Performance Optimization",
+      "Domain Management & SSL Security",
+      "Technical Management",
+      "Server Monitoring",
     ],
   },
 ];
@@ -119,6 +144,7 @@ export default function Business() {
   return (
     <main className="business-page">
       <PageHero
+        image="/images/feature-handshake.jpg"
         eyebrowIcon={Briefcase}
         eyebrow="Business Model"
         title={
@@ -136,7 +162,7 @@ export default function Business() {
         statusSubtitle="Subscription & commission options"
         highlights={[
           { label: "Plans From", value: "₹999/mo", tone: "teal" },
-          { label: "Commission", value: "From 10%", tone: "indigo" },
+          { label: "Commission", value: "From 5%", tone: "indigo" },
           { label: "Tech Setup", value: "Included", tone: "emerald" },
         ]}
       />
@@ -157,6 +183,7 @@ export default function Business() {
                   title={title}
                   description={description}
                   tone={tone}
+                  image={editorialImages[index % editorialImages.length]}
                 />
               </div>
             ))}
@@ -235,12 +262,19 @@ export default function Business() {
                 <div className="pricing-card__commission">{plan.commission}</div>
 
                 <ul>
-                  {plan.features.map((feat) => (
-                    <li key={feat}>
-                      <Check size={16} aria-hidden="true" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
+                  {allPlanFeatures.map((feat) => {
+                    const included = plan.features.includes(feat);
+                    return (
+                      <li className={included ? undefined : "is-excluded"} key={feat}>
+                        {included ? (
+                          <Check size={16} aria-hidden="true" />
+                        ) : (
+                          <X size={16} aria-hidden="true" />
+                        )}
+                        <span>{feat}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 <button

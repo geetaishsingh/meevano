@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { CheckCircle2, Send, X } from "lucide-react";
 import MeevanoLogo from "../MeevanoLogo/MeevanoLogo";
 import "./AuthModal.scss";
@@ -47,22 +48,38 @@ export default function AuthModal({ open, mode, onClose }) {
       .filter(Boolean)
       .join("\n");
 
+    const mailtoUrl = `mailto:joinmeevano@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=joinmeevano@gmail.com&su=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
 
-    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    const isMobile =
+      typeof window !== "undefined" &&
+      (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        window.matchMedia("(pointer: coarse)").matches);
+
+    if (isMobile) {
+      window.location.href = mailtoUrl;
+    } else {
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
 
     resetForm();
     onClose();
     setToast({
       title: "Inquiry prepared!",
-      text: "Form cleared. Complete sending in the Gmail tab to joinmeevano@gmail.com.",
-      gmailUrl,
+      text: isMobile
+        ? "Opening your mail app to send to joinmeevano@gmail.com."
+        : "Complete sending in the Gmail tab to joinmeevano@gmail.com.",
+      actionUrl: isMobile ? mailtoUrl : gmailUrl,
+      actionLabel: isMobile ? "Open Mail App again" : "Open Gmail again",
     });
   };
 
-  return (
+  const modalContent = (
     <>
       {isOpen && (
         <div
@@ -160,14 +177,14 @@ export default function AuthModal({ open, mode, onClose }) {
           <div className="app-toast__body">
             <strong>{toast.title}</strong>
             <span>{toast.text}</span>
-            {toast.gmailUrl && (
+            {toast.actionUrl && (
               <a
                 className="app-toast__link"
-                href={toast.gmailUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={toast.actionUrl}
+                target={toast.actionUrl.startsWith("mailto:") ? undefined : "_blank"}
+                rel={toast.actionUrl.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               >
-                Open Gmail again
+                {toast.actionLabel || "Open Email"}
               </a>
             )}
           </div>
@@ -183,4 +200,7 @@ export default function AuthModal({ open, mode, onClose }) {
       )}
     </>
   );
+
+  if (typeof document === "undefined") return null;
+  return createPortal(modalContent, document.body);
 }

@@ -8,11 +8,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 32px 36px;
-  border-radius: var(--radius-xl);
+  padding: 36px 40px;
+  border-radius: 22px;
   color: var(--white);
   background: var(--grad-dark);
-  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-lg);
 
   &.is-slate {
     background: linear-gradient(135deg, #12484d 0%, #2a6d72 55%, #488c8f 100%);

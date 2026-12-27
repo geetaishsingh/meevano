@@ -6,7 +6,7 @@
 
   .info-support {
     padding-block: 72px 84px;
-    background: var(--mint);
+    background: #f8fafc;
 
     &__inner {
       @include container($container-max);
@@ -15,7 +15,7 @@
     &__start {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 28px;
 
       .start-card {
@@ -24,7 +24,8 @@
         grid-template-columns: auto 1fr auto;
         align-items: center;
         gap: 14px;
-        padding: 18px;
+        min-height: 104px;
+        padding: 24px 22px;
         min-width: 0;
 
         > svg {

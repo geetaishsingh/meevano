@@ -5,6 +5,7 @@
   width: 100%;
   color: var(--white);
   background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 
   &__main {
     @include container($container-max);

@@ -1,148 +1,159 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Award,
-  Briefcase,
-  Check,
-  Coins,
+  CheckCircle2,
   Globe,
-  Handshake,
   Headset,
   Layers,
-  Megaphone,
-  Monitor,
   Palette,
   Rocket,
-  Settings,
   ShieldCheck,
   Sparkles,
-  Target,
   TrendingUp,
-  UserRound,
   Users,
   Zap,
 } from "lucide-react";
 import CapabilityShowcase from "../../components/ui/CapabilityShowcase/CapabilityShowcase";
-import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
-import FaqAccordion from "../../components/ui/FaqAccordion/FaqAccordion";
-import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
-import HeroBackdrop from "../../components/ui/HeroBackdrop/HeroBackdrop";
-import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
+import { useScrollRevealFallback } from "../../utils/scrollReveal";
 import "./Home.scss";
 
-const audiences = [
-  { icon: UserRound, label: "Vendors & Small Businesses", tone: "indigo" },
-  { icon: Briefcase, label: "Entrepreneurs & Service Providers", tone: "teal" },
-  { icon: Award, label: "Creators & Influencers", tone: "amber" },
-  { icon: Megaphone, label: "Professionals & Brands", tone: "rose" },
-];
-
-const bentoServices = [
+const heroCards = [
   {
-    title: "Website Development",
-    description:
-      "Personal websites, portfolios, creator hubs, business sites, e-commerce storefronts, and high-converting landing pages.",
-    icon: Monitor,
+    title: "Personal Brands",
+    caption: "Portfolios & creator hubs built to stand out.",
+    image: "/images/hero-creator.jpg",
     href: "/services#website-development",
-    variant: "is-wide is-mint",
-    tags: ["Personal Sites", "Portfolios", "E-commerce"],
-    preview: "browser",
+    priority: true,
   },
   {
-    title: "Personal Branding & Identity",
-    description:
-      "Distinctive visual identity, typography, and profile positioning that make your name memorable.",
-    icon: Palette,
-    href: "/services#branding-growth",
-    variant: "is-indigo",
-    tags: ["Brand Kit", "Identity"],
-    preview: "palette",
+    title: "Small Businesses",
+    caption: "Storefronts & booking sites that convert.",
+    image: "/images/hero-business.jpg",
+    href: "/services#website-development",
+    priority: true,
   },
   {
-    title: "Website Management & Security",
-    description:
-      "Managed hosting, domains, backups, security hardening, and ongoing performance optimization.",
-    icon: ShieldCheck,
-    href: "/services#website-management",
-    variant: "is-amber",
-    tags: ["Hosting", "Backups", "Speed"],
+    title: "Studio Websites",
+    caption: "Custom UI/UX across desktop and mobile.",
+    image: "/images/hero-studio.jpg",
+    href: "/services#website-development",
   },
   {
-    title: "SEO, Analytics & Growth",
-    description:
-      "Search visibility, structured content management, and conversion optimization built for steady discovery.",
-    icon: TrendingUp,
-    href: "/services#branding-growth",
-    variant: "is-rose",
-    tags: ["SEO", "Analytics"],
+    title: "E-Commerce",
+    caption: "Product catalogs & integrated payments.",
+    image: "/images/showcase-commerce.jpg",
+    href: "/services#website-development",
   },
   {
-    title: "CRM, Booking & Engagement",
-    description:
-      "Lead pipelines, appointment scheduling, newsletters, social links, and payment gateway integrations.",
-    icon: Users,
+    title: "Growth & CRM",
+    caption: "SEO, analytics, and automated lead flows.",
+    image: "/images/showcase-analytics.jpg",
     href: "/services#business-engagement",
-    variant: "is-wide is-dark",
-    tags: ["CRM", "Booking", "Payments"],
-    preview: "crm",
   },
 ];
 
-const steps = [
-  { title: "Sign Up", text: "Create your Meevano account and share your goals.", icon: Rocket, tone: "teal" },
-  { title: "Choose Services", text: "Pick the website, branding, and growth tools you need.", icon: Layers, tone: "purple" },
-  { title: "Launch & Manage", text: "We build, configure, and manage everything in one place.", icon: Settings, tone: "orange" },
-  { title: "Grow & Scale", text: "Reach more people, partners, and opportunities.", icon: TrendingUp, tone: "green" },
+const metrics = [
+  { value: "40+", label: "Industries & creator niches supported" },
+  { value: "100%", label: "Managed hosting, SSL & security" },
+  { value: "4x", label: "Faster launch than agency handoffs" },
+  { value: "24/7", label: "Monitoring & technical care" },
 ];
 
-const benefits = [
-  { title: "Trusted & Secure", description: "Privacy-first controls, backups, and reliable infrastructure.", icon: ShieldCheck, tone: "teal" },
-  { title: "All-in-One Studio", description: "Design, development, management, and CRM in one place.", icon: Zap, tone: "blue" },
-  { title: "Dedicated Support", description: "Real specialists ready to help with updates and growth.", icon: Headset, tone: "green" },
+const solutionGrid = [
+  {
+    title: "Personal Sites",
+    image: "/images/hero-creator.jpg",
+    tone: "indigo",
+    href: "/services#website-development",
+  },
+  {
+    title: "Brand Identity",
+    image: "/images/showcase-brand.jpg",
+    tone: "royal",
+    href: "/services#branding-growth",
+  },
+  {
+    title: "Business Sites",
+    image: "/images/hero-business.jpg",
+    tone: "azure",
+    href: "/services#website-development",
+  },
+  {
+    title: "E-Commerce",
+    image: "/images/showcase-commerce.jpg",
+    tone: "cyan",
+    href: "/services#website-development",
+  },
+  {
+    title: "Studio UI/UX",
+    image: "/images/hero-studio.jpg",
+    tone: "violet",
+    href: "/services#website-development",
+  },
+  {
+    title: "SEO & Analytics",
+    image: "/images/showcase-analytics.jpg",
+    tone: "teal",
+    href: "/services#branding-growth",
+  },
+  {
+    title: "Mobile & CRM",
+    image: "/images/showcase-mobile.jpg",
+    tone: "emerald",
+    href: "/services#business-engagement",
+  },
+  {
+    title: "Team & Support",
+    image: "/images/banner-team.jpg",
+    tone: "pine",
+    href: "/business",
+  },
 ];
 
-const businessPoints = [
-  { title: "Partner", icon: Handshake },
-  { title: "Earn", icon: Coins },
-  { title: "Grow", icon: TrendingUp },
-  { title: "Scale", icon: Target },
-];
-
-const faqs = [
+const perspectives = [
   {
-    question: "Who is Meevano built for?",
-    answer:
-      "Meevano is built for vendors, small businesses, entrepreneurs, creators, influencers, professionals, and service providers—regardless of size or technical knowledge.",
+    tag: "Creators",
+    title: "Turning personal brands into high-converting digital hubs",
+    image: "/images/hero-creator.jpg",
+    href: "/services#branding-growth",
   },
   {
-    question: "How is Meevano different from a typical web agency?",
-    answer:
-      "We don't simply develop websites and hand them over. Meevano takes responsibility for managing your entire digital ecosystem—planning, UI/UX, development, domains, hosting, deployment, servers, security, backups, and ongoing growth.",
+    tag: "Businesses",
+    title: "Why managed digital operations beat DIY website builders",
+    image: "/images/hero-business.jpg",
+    href: "/business",
   },
   {
-    question: "Do I need technical skills to manage my website?",
-    answer:
-      "No. You focus on your business, products, and customers while Meevano handles your digital infrastructure, updates, performance, and technical support.",
-  },
-  {
-    question: "How does Meevano's pricing and business model work?",
-    answer:
-      "We operate through flexible subscription-based services and mutually agreed commission-based arrangements so you can establish a strong online presence without technical complexity.",
+    tag: "Growth",
+    title: "Connecting SEO, booking, and CRM into one seamless flow",
+    image: "/images/showcase-analytics.jpg",
+    href: "/services#business-engagement",
   },
 ];
 
 export default function Home() {
+  useScrollRevealFallback("[data-reveal]");
+
   return (
     <main className="home-page">
-      <section className="home-hero">
-        <div className="home-hero__orb is-one" aria-hidden="true" />
-        <div className="home-hero__orb is-two" aria-hidden="true" />
-
-        <div className="home-hero__inner">
-          <div className="home-hero__copy">
-            <span className="home-hero__kicker">
-              Your Digital Growth Partner
+      {/* 1. Video Hero + 5-Card Visual Strip */}
+      <section className="hero-visual">
+        <div className="hero-banner-dark">
+          <video
+            className="hero-banner-video"
+            src="/videos/banner-meevano-dark.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div className="hero-banner-dark__glow" aria-hidden="true" />
+          <div className="hero-visual__inner">
+            <span className="hero-visual__kicker">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Your Digital Growth Partner</span>
             </span>
             <h1>
               You focus on your business. We take care of your{" "}
@@ -153,183 +164,37 @@ export default function Home() {
               company—handling websites, branding, development, hosting,
               security, leads and ongoing management so you never have to.
             </p>
-            <div className="home-hero__actions">
-              <SmartLink className="btn btn-primary" to="/services">
+            <div className="hero-visual__actions">
+              <SmartLink className="btn btn-amber-cta" to="/services">
                 <span>Explore Services</span>
-                <ArrowRight size={17} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </SmartLink>
-              <SmartLink className="btn btn-secondary" to="/business">
+              <SmartLink className="btn btn-hero-outline" to="/business">
                 <span>How We Work</span>
               </SmartLink>
             </div>
-            <div className="home-hero__checks">
+            <div className="hero-visual__checks">
               <span><Zap size={15} aria-hidden="true" />Fully Managed</span>
               <span><ShieldCheck size={15} aria-hidden="true" />Secure &amp; Reliable</span>
               <span><TrendingUp size={15} aria-hidden="true" />Growth Focused</span>
             </div>
           </div>
-
-          <div className="hero-stage" aria-label="Meevano studio preview">
-            <HeroBackdrop className="hero-stage__m" />
-
-            <div className="hero-browser">
-              <div className="hero-browser__bar">
-                <div className="dots"><i /><i /><i /></div>
-                <div className="address">
-                  <Globe size={12} aria-hidden="true" />
-                  <span>meevano.studio</span>
-                </div>
-                <span className="status-dot" />
-              </div>
-
-              <div className="hero-browser__content">
-                <div className="preview-header">
-                  <div className="preview-avatar">M</div>
-                  <div>
-                    <strong>Meevano</strong>
-                    <span>Digital Presence Workspace</span>
-                  </div>
-                  <span className="preview-badge">Active</span>
-                </div>
-
-                <div className="preview-grid">
-                  <div className="preview-card">
-                    <span>Website Visitors</span>
-                    <strong>24,580</strong>
-                    <em>+12%</em>
-                  </div>
-                  <div className="preview-card">
-                    <span>Leads</span>
-                    <strong>3,420</strong>
-                    <em>+14%</em>
-                  </div>
-                  <div className="preview-card is-gradient">
-                    <span>Growth</span>
-                    <strong>+56%</strong>
-                    <div className="mini-bars" aria-hidden="true">
-                      <span style={{ height: "42%" }} />
-                      <span style={{ height: "64%" }} />
-                      <span style={{ height: "88%" }} />
-                      <span style={{ height: "100%" }} />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="preview-chart">
-                  <svg viewBox="0 0 360 88" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#146c70" stopOpacity="0.62" />
-                        <stop offset="100%" stopColor="#4ec2be" stopOpacity="0.06" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0,74 C38,68 58,42 96,46 C134,50 156,28 196,34 C236,40 264,18 304,22 C330,25 346,12 360,8 L360,88 L0,88 Z"
-                      fill="url(#heroWaveGrad)"
-                    />
-                    <path
-                      d="M0,74 C38,68 58,42 96,46 C134,50 156,28 196,34 C236,40 264,18 304,22 C330,25 346,12 360,8"
-                      fill="none"
-                      stroke="#146c70"
-                      strokeWidth="2.5"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-float is-top" aria-hidden="true">
-              <div className="float-icon is-indigo"><Users size={17} /></div>
-              <div>
-                <strong>Personal Branding</strong>
-              </div>
-            </div>
-
-            <div className="hero-float is-bottom" aria-hidden="true">
-              <div className="float-icon is-teal-circle"><ArrowUpRight size={18} /></div>
-              <div>
-                <strong>Your Brand</strong>
-                <span>Online &amp; Growing</span>
-              </div>
-            </div>
-          </div>
         </div>
-      </section>
 
-      <section className="audience-strip" aria-label="Who Meevano is built for">
-        <div className="audience-strip__inner">
-          <span className="audience-strip__label">Designed for</span>
-          <div className="audience-strip__list">
-            {audiences.map(({ icon: Icon, label, tone }) => (
-              <div className={`audience-pill tone-${tone}`} key={label}>
-                <Icon size={17} aria-hidden="true" />
-                <span>{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bento-services">
-        <div className="bento-services__inner">
-          <div className="bento-services__header">
-            <SectionHeading
-              eyebrow="Services & Capabilities"
-              title={
-                <>
-                  Everything your digital presence needs in <em>one studio</em>
-                </>
-              }
-              description="From personal websites and brand identity to managed hosting, SEO, and CRM—explore modular services built to work together."
-            />
-            <SmartLink className="btn btn-outline-pill" to="/services">
-              <span>View full catalog</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </SmartLink>
-          </div>
-
-          <div className="bento-grid">
-            {bentoServices.map(({ title, description, icon: Icon, href, variant, tags, preview }) => (
-              <SmartLink className={`bento-card ${variant}`} to={href} key={title}>
-                <div className="bento-card__top">
-                  <div className="bento-card__icon" aria-hidden="true">
-                    <Icon size={22} />
-                  </div>
-                  <ArrowUpRight className="bento-card__arrow" size={18} aria-hidden="true" />
-                </div>
-
-                <div className="bento-card__body">
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-
-                {preview === "browser" && (
-                  <div className="bento-preview is-browser" aria-hidden="true">
-                    <span className="bar" />
-                    <div className="blocks"><i /><i /><i /></div>
-                  </div>
-                )}
-
-                {preview === "palette" && (
-                  <div className="bento-preview is-palette" aria-hidden="true">
-                    <span className="dot d1" />
-                    <span className="dot d2" />
-                    <span className="dot d3" />
-                    <span className="dot d4" />
-                  </div>
-                )}
-
-                {preview === "crm" && (
-                  <div className="bento-preview is-crm" aria-hidden="true">
-                    <div><strong>New Lead</strong><span>Booked</span></div>
-                    <div><strong>Newsletter</strong><span>Synced</span></div>
-                  </div>
-                )}
-
-                <div className="bento-card__tags">
-                  {tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+        <div className="hero-strip-wrap">
+          <div className="hero-strip">
+            {heroCards.map((card) => (
+              <SmartLink className="hero-photo-card" to={card.href} key={card.title}>
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  fetchPriority={card.priority ? "high" : undefined}
+                  loading={card.priority ? undefined : "lazy"}
+                />
+                <div className="hero-photo-card__overlay" aria-hidden="true" />
+                <div className="hero-photo-card__body">
+                  <h3>{card.title}</h3>
+                  <p>{card.caption}</p>
                 </div>
               </SmartLink>
             ))}
@@ -337,101 +202,324 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2. Interactive Expanding Visual Accordion */}
       <CapabilityShowcase />
 
-      <section className="home-section is-mint" id="how-it-works">
-        <div className="home-section__inner">
-          <SectionHeading
-            eyebrow="How It Works"
-            title="From idea to live presence in 4 steps"
-            description="A clear, guided process so you never have to juggle multiple agencies or tools."
+      {/* 3. Full-Width Photo Banner + Split Feature Strip */}
+      <section className="team-banner-section" data-reveal>
+        <div className="team-banner">
+          <img
+            src="/images/banner-team.jpg"
+            alt="Meevano studio specialists collaborating"
+            loading="lazy"
           />
-          <div className="steps-grid">
-            {steps.map(({ title, text, icon: Icon, tone }, index) => (
-              <article className="step-card" key={title}>
-                <div className={`step-card__icon tone-${tone}`} aria-hidden="true">
-                  <Icon size={22} />
-                </div>
-                <span className="step-card__number">0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="home-section">
-        <div className="home-section__inner">
-          <div className="business-banner">
-            <div className="business-banner__chart" aria-hidden="true">
-              <TrendingUp size={40} />
-              <div className="chart-bars">
-                <span style={{ height: "40%" }} />
-                <span style={{ height: "65%" }} />
-                <span className="is-peak" style={{ height: "85%" }} />
-                <span style={{ height: "55%" }} />
+          <div className="team-banner__scrim" aria-hidden="true" />
+          <div className="team-banner__content">
+            <div className="team-banner__left">
+              <span className="team-banner__kicker">
+                <Users size={14} aria-hidden="true" />
+                <span>Dedicated Digital Team</span>
+              </span>
+              <h2>People who run your digital world, not just hand it over.</h2>
+              <p>
+                From UI/UX design and custom development to domains, hosting,
+                security, and ongoing updates—our specialists stay with you long
+                after launch day.
+              </p>
+              <div className="team-banner__actions">
+                <SmartLink className="btn btn-accent-pill" to="/business">
+                  <span>How We Work</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </SmartLink>
+                <SmartLink className="btn btn-hero-outline" to="/services">
+                  <span>Explore Services</span>
+                </SmartLink>
               </div>
             </div>
 
-            <div className="business-banner__copy">
-              <span>Our Business Model</span>
-              <h2>Helping people and brands grow together</h2>
-              <p>
-                A flexible, sustainable model built around partnership,
-                opportunity, and measurable growth.
-              </p>
-            </div>
-
-            <div className="business-banner__points">
-              {businessPoints.map(({ title, icon: Icon }) => (
-                <div key={title}>
-                  <Icon size={18} aria-hidden="true" />
-                  <strong>{title}</strong>
+            <div className="team-banner__glass">
+              <div>
+                <CheckCircle2 size={18} aria-hidden="true" />
+                <div>
+                  <strong>End-to-End Ownership</strong>
+                  <span>Design, build, host &amp; maintain in one studio.</span>
                 </div>
-              ))}
+              </div>
+              <div>
+                <ShieldCheck size={18} aria-hidden="true" />
+                <div>
+                  <strong>Proactive Security</strong>
+                  <span>Automated daily backups &amp; SSL hardening.</span>
+                </div>
+              </div>
+              <div>
+                <Headset size={18} aria-hidden="true" />
+                <div>
+                  <strong>Real Human Support</strong>
+                  <span>Direct access to specialists when you need updates.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="team-split__inner">
+          <SmartLink className="team-split__dark" to="/services#website-management">
+            <img src="/images/hero-studio.jpg" alt="Managed digital studio" loading="lazy" />
+            <div className="team-split__dark-scrim" aria-hidden="true" />
+            <div className="team-split__dark-body">
+              <span className="badge-pill">Zero Tech Stress</span>
+              <strong>We handle domains, servers, updates &amp; backups.</strong>
+            </div>
+          </SmartLink>
+
+          <div className="team-split__purple">
+            <div>
+              <ShieldCheck size={22} aria-hidden="true" />
+              <strong>Trusted &amp; Secure</strong>
+              <span>SSL, hardening &amp; daily backups.</span>
+            </div>
+            <div>
+              <Zap size={22} aria-hidden="true" />
+              <strong>All-in-One Studio</strong>
+              <span>Design, dev, SEO &amp; CRM unified.</span>
+            </div>
+            <div>
+              <Headset size={22} aria-hidden="true" />
+              <strong>Dedicated Care</strong>
+              <span>Real specialists ready to help.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Transformation & Metrics */}
+      <section className="metrics-section" data-reveal>
+        <div className="metrics-section__inner">
+          <div className="metrics-section__top">
+            <div>
+              <span className="section-eyebrow">Built For Growth</span>
+              <h2>
+                From fragmented tools to <em>complete digital management</em>
+              </h2>
+            </div>
+            <p>
+              Stop juggling freelancers, hosting dashboards, and analytics plugins.
+              Meevano runs your entire online presence as one cohesive system.
+            </p>
+          </div>
+
+          <div className="metrics-cards">
+            <div className="metrics-card">
+              <Rocket size={20} aria-hidden="true" />
+              <strong>Launch Fast</strong>
+              <span>Idea to live presence in 4 guided steps.</span>
+            </div>
+            <div className="metrics-card">
+              <Palette size={20} aria-hidden="true" />
+              <strong>Stay Consistent</strong>
+              <span>Unified brand look across web and mobile.</span>
+            </div>
+            <div className="metrics-card">
+              <TrendingUp size={20} aria-hidden="true" />
+              <strong>Grow Steadily</strong>
+              <span>Built-in SEO, CRM &amp; lead capture.</span>
             </div>
           </div>
 
-          <div className="benefits-grid">
-            {benefits.map(({ title, description, icon, tone }) => (
-              <FeatureCard
-                key={title}
-                icon={icon}
-                title={title}
-                description={description}
-                tone={tone}
-                layout="row"
-              />
+          <div className="metrics-numbers">
+            {metrics.map((m) => (
+              <div className="metric-stat" key={m.value}>
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="home-faq">
-        <div className="home-faq__inner">
-          <div className="home-faq__side">
-            <SectionHeading
-              eyebrow="FAQ"
-              title="Common questions, answered"
-              description="Everything you need to know about getting started with Meevano."
-            />
-            <SmartLink className="btn btn-secondary" to="/information">
-              <span>Visit Information &amp; Support</span>
-              <ArrowRight size={16} aria-hidden="true" />
+      {/* 6. Alternating 2-Column Photo + Feature Blocks */}
+      <section className="split-showcase" data-reveal>
+        <div className="split-showcase__inner">
+          <div className="split-row">
+            <div className="split-row__media">
+              <img
+                src="/images/feature-handshake.jpg"
+                alt="Partnership and dedicated digital management"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="split-row__content">
+              <span className="section-eyebrow">Partnership Model</span>
+              <h2>Built for clarity, speed, and accountability.</h2>
+
+              <div className="split-mini-grid">
+                <div className="split-mini-card">
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                  <strong>Flexible Plans</strong>
+                  <span>Subscription or partnership models tailored to your stage.</span>
+                </div>
+                <div className="split-mini-card">
+                  <Layers size={18} aria-hidden="true" />
+                  <strong>Modular Services</strong>
+                  <span>Start with a site and add branding, SEO, or CRM anytime.</span>
+                </div>
+                <div className="split-mini-card is-wide">
+                  <Globe size={18} aria-hidden="true" />
+                  <strong>Designed for Non-Tech Founders</strong>
+                  <span>You focus on customers and craft—we manage every technical detail.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="split-row is-reversed">
+            <div className="split-row__media">
+              <img
+                src="/images/showcase-mobile.jpg"
+                alt="Mobile-first website and CRM experience"
+                loading="lazy"
+              />
+              <div className="floating-glass-card">
+                <span className="dot-live" aria-hidden="true" />
+                <div>
+                  <strong>Live &amp; Monitored</strong>
+                  <span>Desktop + Mobile Ready · 24/7</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="split-row__content">
+              <span className="section-eyebrow">Seamless Operations</span>
+              <h2>One team, zero tech headaches.</h2>
+              <p>
+                Whether you are a creator launching a hub, a local vendor selling
+                online, or a growing service brand—every update is one message away.
+              </p>
+
+              <div className="split-mini-grid is-two">
+                <div className="split-mini-card">
+                  <Users size={18} aria-hidden="true" />
+                  <strong>Lead &amp; Booking Sync</strong>
+                  <span>Capture inquiries and appointments automatically.</span>
+                </div>
+                <div className="split-mini-card">
+                  <ShieldCheck size={18} aria-hidden="true" />
+                  <strong>Always Protected</strong>
+                  <span>Automated backups and proactive uptime checks.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="dark-pill-cta">
+            <div className="dark-pill-cta__glow" aria-hidden="true" />
+            <div className="dark-pill-cta__left">
+              <span className="dark-pill-cta__icon" aria-hidden="true">
+                <Sparkles size={20} />
+              </span>
+              <div>
+                <span className="dark-pill-cta__eyebrow">Partnership Model</span>
+                <strong>See how Meevano partners with vendors, creators, and brands.</strong>
+              </div>
+            </div>
+            <SmartLink className="btn btn-accent-pill" to="/business">
+              <span>Explore Business Model</span>
+              <ArrowRight size={15} aria-hidden="true" />
             </SmartLink>
           </div>
-          <FaqAccordion items={faqs} />
         </div>
       </section>
 
-      <CtaBanner
-        eyebrow="Start your journey"
-        title="Ready to elevate your digital presence?"
-        description="Build, brand, and manage everything with Meevano."
-        actionLabel="Explore Services"
-        actionHref="/services"
-      />
+      {/* 7. 8-Card Visual Solution Grid */}
+      <section className="solutions-grid-section" data-reveal>
+        <div className="solutions-grid-section__inner">
+          <div className="solutions-grid-section__head">
+            <span className="section-eyebrow">Everything You Need</span>
+            <h2>
+              Visual craft meets <em>full-stack management.</em>
+            </h2>
+          </div>
+
+          <div className="solutions-photo-grid">
+            {solutionGrid.map((item) => (
+              <SmartLink
+                className={`solution-photo-card tone-${item.tone}`}
+                to={item.href}
+                key={item.title}
+              >
+                <div className="solution-photo-card__img">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                </div>
+                <div className="solution-photo-card__bar">
+                  <span>{item.title}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </div>
+              </SmartLink>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. 3-Card Perspectives Grid */}
+      <section className="perspectives-section" data-reveal>
+        <div className="perspectives-section__inner">
+          <div className="perspectives-section__head">
+            <h2>Perspectives on managed growth.</h2>
+            <SmartLink className="capability-showcase__all" to="/information">
+              <span>Explore FAQ &amp; Info</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </SmartLink>
+          </div>
+
+          <div className="perspectives-grid">
+            {perspectives.map((post) => (
+              <SmartLink className="perspective-card" to={post.href} key={post.title}>
+                <div className="perspective-card__img">
+                  <img src={post.image} alt={post.title} loading="lazy" />
+                </div>
+                <div className="perspective-card__body">
+                  <span className="perspective-card__tag">{post.tag}</span>
+                  <h3>{post.title}</h3>
+                  <span className="perspective-card__link">
+                    Learn more <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </div>
+              </SmartLink>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Dark Aurora CTA + Split CTA */}
+      <section className="aurora-cta" data-reveal>
+        <div className="aurora-cta__glow" aria-hidden="true" />
+        <div className="aurora-cta__inner">
+          <span className="aurora-cta__eyebrow">Beyond Websites</span>
+          <h2>
+            Your digital presence, <em>built and managed at scale.</em>
+          </h2>
+          <p>Focus on your craft and customers. Let Meevano run the rest.</p>
+          <SmartLink className="btn btn-accent-pill" to="/services">
+            <span>Explore Services</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </SmartLink>
+        </div>
+      </section>
+
+      <section className="split-cta-bar">
+        <div className="split-cta-bar__inner">
+          <div>
+            <h2>Ready to elevate your digital presence?</h2>
+            <p>Build, brand, and manage everything in one studio.</p>
+          </div>
+          <SmartLink className="btn btn-accent-pill" to="/information">
+            <span>Get in Touch</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </SmartLink>
+        </div>
+      </section>
     </main>
   );
 }

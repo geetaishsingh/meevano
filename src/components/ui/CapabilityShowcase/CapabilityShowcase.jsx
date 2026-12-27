@@ -1,274 +1,171 @@
 import { useState } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
-  Calendar,
-  CheckCircle2,
-  CreditCard,
   Globe,
   Layers,
   Palette,
-  Search,
-  Sparkles,
+  ShieldCheck,
+  ShoppingBag,
   TrendingUp,
   Users,
 } from "lucide-react";
-import SectionHeading from "../SectionHeading/SectionHeading";
 import SmartLink from "../SmartLink/SmartLink";
 import "./CapabilityShowcase.scss";
 
 const capabilities = [
   {
     id: "websites",
-    label: "Website Studio",
-    icon: Globe,
-    eyebrow: "Website Development",
-    title: "Custom sites built for desktop and mobile",
+    title: "Website Studio",
+    subtitle: "Custom Sites & Portfolios",
     description:
-      "Launch personal websites, creator hubs, portfolios, business sites, and storefronts with responsive layouts and fast performance.",
-    bullets: [
-      "Personal, portfolio, creator & business websites",
-      "E-commerce storefronts & high-converting landing pages",
-      "Blog & content publishing built in",
-    ],
-    ctaLabel: "Explore website services",
-    ctaHref: "/services#website-development",
+      "Personal websites, creator hubs, and business storefronts crafted for instant desktop and mobile impact.",
+    image: "/images/hero-studio.jpg",
+    tone: "indigo",
+    icon: Globe,
+    href: "/services#website-development",
   },
   {
     id: "branding",
-    label: "Brand & Identity",
-    icon: Palette,
-    eyebrow: "Branding & Growth",
-    title: "Cohesive identity across every touchpoint",
+    title: "Brand & Identity",
+    subtitle: "Visual Systems & Story",
     description:
-      "Shape a memorable personal or company brand with unified color systems, typography, and structured content management.",
-    bullets: [
-      "Personal branding & visual identity systems",
-      "Consistent profile & social presence",
-      "Content management & editorial polish",
-    ],
-    ctaLabel: "Explore branding services",
-    ctaHref: "/services#branding-growth",
+      "Distinctive color systems, typography, and profile positioning that make your name unforgettable.",
+    image: "/images/showcase-brand.jpg",
+    tone: "royal",
+    icon: Palette,
+    href: "/services#branding-growth",
+  },
+  {
+    id: "commerce",
+    title: "E-Commerce",
+    subtitle: "Storefronts & Payments",
+    description:
+      "High-converting product showcases, checkout flows, and integrated payment gateways ready to sell.",
+    image: "/images/showcase-commerce.jpg",
+    tone: "azure",
+    icon: ShoppingBag,
+    href: "/services#website-development",
   },
   {
     id: "seo",
-    label: "SEO & Analytics",
-    icon: TrendingUp,
-    eyebrow: "Visibility & Performance",
-    title: "Turn search intent into measurable growth",
+    title: "SEO & Growth",
+    subtitle: "Search & Analytics",
     description:
-      "Combine technical SEO, fast page speeds, and clear analytics to understand what drives engagement and conversions.",
-    bullets: [
-      "On-page SEO & clean semantic structure",
-      "Website analytics & conversion optimization",
-      "Performance tuning & uptime monitoring",
-    ],
-    ctaLabel: "Explore growth tools",
-    ctaHref: "/services#branding-growth",
+      "Technical SEO, Core Web Vitals speed, and live analytics built for steady organic discovery.",
+    image: "/images/showcase-analytics.jpg",
+    tone: "cyan",
+    icon: TrendingUp,
+    href: "/services#branding-growth",
   },
   {
     id: "crm",
-    label: "CRM & Engagement",
-    icon: Users,
-    eyebrow: "Business & Engagement",
-    title: "Manage leads, bookings, and payments in one flow",
+    title: "CRM & Booking",
+    subtitle: "Leads & Scheduling",
     description:
-      "Connect your website directly to lead capture, appointment scheduling, newsletters, and payment gateways.",
-    bullets: [
-      "Contact & lead pipeline management",
-      "Appointment booking & newsletter sync",
-      "Payment gateway & e-commerce management",
-    ],
-    ctaLabel: "Explore business tools",
-    ctaHref: "/services#business-engagement",
+      "Capture leads, automate appointment booking, and sync newsletters directly from your site.",
+    image: "/images/showcase-mobile.jpg",
+    tone: "teal",
+    icon: Users,
+    href: "/services#business-engagement",
+  },
+  {
+    id: "managed",
+    title: "Managed Cloud",
+    subtitle: "Hosting & 24/7 Security",
+    description:
+      "Domains, SSL, daily backups, and proactive monitoring—all handled by our team.",
+    image: "/images/hero-creator.jpg",
+    tone: "emerald",
+    icon: ShieldCheck,
+    href: "/services#website-management",
   },
 ];
 
-function ShowcaseVisual({ activeId }) {
-  if (activeId === "websites") {
-    return (
-      <div className="showcase-visual is-websites" aria-hidden="true">
-        <div className="browser-frame">
-          <div className="browser-frame__bar">
-            <span className="dots"><i /><i /><i /></span>
-            <span className="url">studio.meevano.com</span>
-          </div>
-          <div className="browser-frame__body">
-            <div className="mini-nav">
-              <strong>Aria Vance</strong>
-              <span>Work · About · Book</span>
-            </div>
-            <div className="mini-hero">
-              <span className="pill">Creative Director</span>
-              <h4>Crafting digital stories &amp; brand worlds.</h4>
-              <div className="mini-tiles">
-                <div className="tile is-teal" />
-                <div className="tile is-indigo" />
-                <div className="tile is-amber" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mobile-frame">
-          <div className="mobile-frame__notch" />
-          <div className="mobile-frame__screen">
-            <span className="pill">Live</span>
-            <strong>Mobile Ready</strong>
-            <div className="mobile-block" />
-            <div className="mobile-block is-short" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (activeId === "branding") {
-    return (
-      <div className="showcase-visual is-branding" aria-hidden="true">
-        <div className="brand-board">
-          <div className="brand-board__header">
-            <Sparkles size={16} />
-            <span>Brand Identity Kit</span>
-          </div>
-          <div className="brand-swatches">
-            <span className="swatch s1" />
-            <span className="swatch s2" />
-            <span className="swatch s3" />
-            <span className="swatch s4" />
-          </div>
-          <div className="brand-type">
-            <strong>Aa</strong>
-            <div>
-              <span>Display Serif &amp; Geometric Sans</span>
-              <small>Consistent hierarchy across web &amp; social</small>
-            </div>
-          </div>
-          <div className="brand-profile">
-            <div className="avatar">AV</div>
-            <div>
-              <strong>@ariavance</strong>
-              <span>Verified Creator Profile</span>
-            </div>
-            <CheckCircle2 size={16} />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (activeId === "seo") {
-    return (
-      <div className="showcase-visual is-seo" aria-hidden="true">
-        <div className="seo-panel">
-          <div className="seo-search-bar">
-            <Search size={15} />
-            <span>personal brand &amp; portfolio platform</span>
-          </div>
-          <div className="seo-metrics">
-            <div>
-              <small>Core Web Vitals</small>
-              <strong>Optimal</strong>
-            </div>
-            <div>
-              <small>Search Indexing</small>
-              <strong>Structured</strong>
-            </div>
-          </div>
-          <div className="seo-bars">
-            <div className="bar-row"><span>Organic Discovery</span><div><i style={{ width: "86%" }} /></div></div>
-            <div className="bar-row"><span>Page Speed Score</span><div><i style={{ width: "94%" }} /></div></div>
-            <div className="bar-row"><span>Conversion Flow</span><div><i style={{ width: "78%" }} /></div></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="showcase-visual is-crm" aria-hidden="true">
-      <div className="crm-board">
-        <div className="crm-card">
-          <div className="crm-card__head">
-            <Users size={15} />
-            <span>Lead Pipeline</span>
-          </div>
-          <div className="crm-rows">
-            <div><strong>Brand Partnership</strong><span>New enquiry</span></div>
-            <div><strong>Consultation Request</strong><span>Confirmed</span></div>
-          </div>
-        </div>
-        <div className="crm-split">
-          <div className="crm-mini">
-            <Calendar size={16} />
-            <strong>Booking Sync</strong>
-            <span>1-on-1 calendar</span>
-          </div>
-          <div className="crm-mini is-accent">
-            <CreditCard size={16} />
-            <strong>Checkout</strong>
-            <span>Gateway ready</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function CapabilityShowcase() {
   const [activeId, setActiveId] = useState("websites");
-  const active = capabilities.find((item) => item.id === activeId) ?? capabilities[0];
 
   return (
-    <section className="capability-showcase" aria-label="Platform capabilities">
+    <section className="capability-showcase" aria-labelledby="showcase-heading" data-reveal>
       <div className="capability-showcase__inner">
-        <SectionHeading
-          eyebrow="Inside Meevano"
-          title="Built like a studio, managed like a workspace"
-          description="Explore how Meevano brings websites, branding, growth, and client workflows together."
-        />
-
-        <div className="capability-showcase__tabs" role="tablist" aria-label="Capability categories">
-          {capabilities.map(({ id, label, icon: Icon }) => {
-            const isSelected = id === activeId;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className={`capability-tab${isSelected ? " is-active" : ""}`}
-                onClick={() => setActiveId(id)}
-              >
-                <Icon size={16} aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            );
-          })}
+        <div className="capability-showcase__header">
+          <div>
+            <h2 id="showcase-heading">Six specialized digital practices.</h2>
+            <p>All governed under one studio, built to scale with you.</p>
+          </div>
+          <SmartLink className="capability-showcase__all" to="/services">
+            <span>View all services</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </SmartLink>
         </div>
 
-        <div className="capability-showcase__stage" role="tabpanel">
-          <div className="capability-showcase__info">
-            <span className="eyebrow">
-              <Layers size={14} aria-hidden="true" />
-              {active.eyebrow}
-            </span>
-            <h3>{active.title}</h3>
-            <p>{active.description}</p>
-            <ul>
-              {active.bullets.map((bullet) => (
-                <li key={bullet}>
-                  <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-            <SmartLink className="btn btn-primary" to={active.ctaHref}>
-              <span>{active.ctaLabel}</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </SmartLink>
-          </div>
+        <div className="capability-accordion" role="tablist" aria-label="Digital practices">
+          {capabilities.map((item) => {
+            const Icon = item.icon;
+            const isActive = item.id === activeId;
 
-          <ShowcaseVisual activeId={active.id} />
+            return (
+              <div
+                key={item.id}
+                className={`capability-panel tone-${item.tone}${isActive ? " is-active" : ""}`}
+                onMouseEnter={() => setActiveId(item.id)}
+              >
+                {/* Expanded View */}
+                <div
+                  className="capability-panel__expanded"
+                  role="tabpanel"
+                  aria-label={item.title}
+                  aria-hidden={!isActive}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="capability-panel__img"
+                  />
+                  <div className="capability-panel__scrim" aria-hidden="true" />
+
+                  <div className="capability-panel__content">
+                    <span className="capability-panel__icon" aria-hidden="true">
+                      <Icon size={20} />
+                    </span>
+                    <div className="capability-panel__text">
+                      <span className="capability-panel__sub">{item.subtitle}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                      <SmartLink
+                        className="capability-panel__cta"
+                        to={item.href}
+                        tabIndex={isActive ? 0 : -1}
+                      >
+                        <span>Explore {item.title}</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </SmartLink>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Collapsed Spine Tab */}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  tabIndex={isActive ? -1 : 0}
+                  className="capability-panel__spine"
+                  onClick={() => setActiveId(item.id)}
+                  onFocus={() => setActiveId(item.id)}
+                >
+                  <span className="capability-panel__spine-icon" aria-hidden="true">
+                    <Layers size={15} />
+                  </span>
+                  <span className="capability-panel__spine-label">{item.title}</span>
+                  <span className="capability-panel__spine-arrow" aria-hidden="true">
+                    <ArrowRight size={14} />
+                  </span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

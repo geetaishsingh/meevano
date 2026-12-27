@@ -7,6 +7,7 @@
   .services-filter-bar {
     position: sticky;
     top: 76px;
+    scroll-margin-top: 76px;
     z-index: 30;
     background: rgba(var(--white-rgb), 0.94);
     backdrop-filter: blur(10px);
@@ -44,8 +45,8 @@
       }
 
       &.is-active {
-        background: var(--ink);
-        border-color: var(--ink);
+        background: var(--grad-accent);
+        border-color: transparent;
         color: var(--white);
       }
     }
@@ -55,11 +56,11 @@
     padding-block: 76px;
 
     &.is-mint {
-      background: var(--mint);
+      background: #f8fafc;
     }
 
     &.is-white {
-      background: var(--page-background);
+      background: var(--white);
     }
 
     &__inner {
@@ -81,7 +82,20 @@
 
   @include down($bp-md) {
     .services-filter-bar {
-      top: 68px;
+      position: static;
+      padding-block: 18px;
+
+      &__pills {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 8px;
+      }
+
+      .filter-pill {
+        padding: 7px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
     }
   }
 

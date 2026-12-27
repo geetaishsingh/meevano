@@ -6,7 +6,6 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import HeroBackdrop from "../HeroBackdrop/HeroBackdrop";
 import SmartLink from "../SmartLink/SmartLink";
 import "./PageHero.scss";
 
@@ -17,7 +16,7 @@ const defaultHighlights = [
 ];
 
 /**
- * Shared Mobbin-inspired split hero used across Services, Business, Information, Legal, and Trust pages.
+ * Shared visual-first hero used across Services, Business, Information, Legal, and Trust pages.
  */
 export default function PageHero({
   id,
@@ -32,13 +31,15 @@ export default function PageHero({
   statusTitle,
   statusSubtitle,
   highlights = defaultHighlights,
+  image = "/images/hero-studio.jpg",
 }) {
   return (
     <section className="ui-page-hero" id={id}>
+      <div className="ui-page-hero__glow" aria-hidden="true" />
       <div className="ui-page-hero__inner">
         <div className="ui-page-hero__content">
           <div className="ui-page-hero__eyebrow">
-            {EyebrowIcon && <EyebrowIcon size={15} aria-hidden="true" />}
+            {EyebrowIcon && <EyebrowIcon size={14} aria-hidden="true" />}
             <span>{eyebrow}</span>
           </div>
           <h1>{title}</h1>
@@ -57,57 +58,40 @@ export default function PageHero({
         </div>
 
         <div className="ui-page-hero__showcase" aria-hidden="true">
-          <HeroBackdrop className="ui-page-hero__m" />
+          <div className="hero-photo-stage">
+            <img
+              src={image}
+              alt=""
+              fetchPriority="high"
+              className="hero-photo-stage__img"
+            />
+            <div className="hero-photo-stage__scrim" />
 
-          <div className="hero-deck">
-            <div className="hero-deck__main">
-              <div className="hero-deck__bar">
-                <div className="dots"><i /><i /><i /></div>
-                <span className="hero-deck__url">meevano.studio</span>
-                <span className="hero-deck__pulse" />
-              </div>
-
-              <div className="hero-deck__body">
-                <div className="hero-deck__head">
-                  <div className="hero-deck__emblem">
-                    {PanelIcon && <PanelIcon size={24} strokeWidth={1.85} />}
-                  </div>
-                  <div className="hero-deck__title">
-                    <strong>{statusTitle || eyebrow}</strong>
-                    <span>{statusSubtitle || "Complete Digital Management"}</span>
-                  </div>
-                </div>
-
-                <div className="hero-deck__tiles">
-                  {highlights.map((item) => (
-                    <div
-                      className={`deck-tile tone-${item.tone}`}
-                      key={item.label}
-                    >
-                      <span>{item.label}</span>
-                      <strong>{item.value}</strong>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-deck__float-top">
+            <div className="hero-photo-stage__badge">
               <Sparkles size={13} />
               <span>{eyebrow}</span>
             </div>
 
-            {statusTitle && (
-              <div className="hero-deck__badge">
-                <span className="badge-icon">
-                  <StatusIcon size={16} />
-                </span>
+            <div className="hero-photo-stage__glass">
+              <div className="hero-photo-stage__head">
+                <div className="hero-photo-stage__emblem">
+                  {PanelIcon ? <PanelIcon size={20} /> : <StatusIcon size={20} />}
+                </div>
                 <div>
-                  <strong>Meevano Managed</strong>
-                  <span>Active &amp; Monitored</span>
+                  <strong>{statusTitle || eyebrow}</strong>
+                  <span>{statusSubtitle || "Complete Digital Management"}</span>
                 </div>
               </div>
-            )}
+
+              <div className="hero-photo-stage__tiles">
+                {highlights.map((item) => (
+                  <div className={`stage-tile tone-${item.tone}`} key={item.label}>
+                    <span>{item.label}</span>
+                    <strong>{item.value}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@
 
   .business-journey {
     padding-block: 80px;
-    background: var(--mint);
+    background: #f8fafc;
 
     &__inner {
       @include container($container-max);
@@ -14,7 +14,7 @@
 
     &__grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -23,17 +23,22 @@
 
       &__step {
         position: absolute;
-        top: 18px;
-        right: 20px;
-        z-index: 1;
-        color: var(--commitment-number);
+        top: 14px;
+        right: 14px;
+        z-index: 3;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(10, 18, 34, 0.72);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--white);
         font-family: var(--font-display);
-        font-size: 20px;
+        font-size: 12px;
+        font-weight: 700;
       }
 
       .ui-feature-card {
         height: 100%;
-        padding-right: 52px;
       }
     }
   }
@@ -230,6 +235,15 @@
             flex: 0 0 auto;
             color: var(--teal);
           }
+
+          &.is-excluded {
+            color: var(--ink-muted);
+
+            svg {
+              color: #dc2626;
+              opacity: 0.72;
+            }
+          }
         }
       }
 
@@ -287,6 +301,10 @@
   }
 
   @include down($bp-lg) {
+    .business-journey__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .business-split__inner {
       grid-template-columns: 1fr;
     }

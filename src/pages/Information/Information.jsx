@@ -20,6 +20,7 @@ import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
+import { editorialImages } from "../../utils/visualImages";
 import "./Information.scss";
 
 const quickStartItems = [
@@ -89,6 +90,7 @@ export default function Information() {
   return (
     <main className="info-page">
       <PageHero
+        image="/images/banner-team.jpg"
         eyebrowIcon={Headset}
         eyebrow="Information & support"
         title={
@@ -132,7 +134,7 @@ export default function Information() {
           </div>
 
           <div className="info-support__grid">
-            {supportItems.map(({ icon, title, text, href, tone }) => (
+            {supportItems.map(({ icon, title, text, href, tone }, index) => (
               <FeatureCard
                 key={title}
                 icon={icon}
@@ -140,6 +142,7 @@ export default function Information() {
                 description={text}
                 href={href}
                 tone={tone}
+                image={editorialImages[index % editorialImages.length]}
               />
             ))}
           </div>

@@ -17,6 +17,7 @@ import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import { editorialImages } from "../../utils/visualImages";
 import "./Trust.scss";
 
 const pillars = [
@@ -76,6 +77,7 @@ export default function Trust() {
   return (
     <main className="trust-page">
       <PageHero
+        image="/images/showcase-mobile.jpg"
         id="trust"
         eyebrowIcon={ShieldCheck}
         eyebrow="Trust & Safety"
@@ -99,13 +101,14 @@ export default function Trust() {
       />
 
       <section className="trust-overview" aria-label="Trust commitments">
-        {pillars.map(({ icon, title, text, tone }) => (
+        {pillars.map(({ icon, title, text, tone }, index) => (
           <FeatureCard
             key={title}
             icon={icon}
             title={title}
             description={text}
             tone={tone}
+            image={editorialImages[index % editorialImages.length]}
           />
         ))}
       </section>

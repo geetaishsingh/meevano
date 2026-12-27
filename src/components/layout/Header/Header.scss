@@ -25,6 +25,10 @@
     display: inline-flex;
     align-items: center;
     border-radius: 8px;
+
+    .meevano-logo__img {
+      height: 54px;
+    }
   }
 
   &__nav {

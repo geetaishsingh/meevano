@@ -15,6 +15,7 @@ import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import { editorialImages } from "../../utils/visualImages";
 import "./Legal.scss";
 
 const policies = [
@@ -33,6 +34,7 @@ export default function Legal() {
   return (
     <main className="legal-page">
       <PageHero
+        image="/images/showcase-brand.jpg"
         eyebrowIcon={Scale}
         eyebrow="Legal"
         title={
@@ -62,13 +64,14 @@ export default function Legal() {
             description="Review the terms and protections that apply to using Meevano."
           />
           <div className="legal-policies__grid">
-            {policies.map(({ icon, title, text, tone }) => (
+            {policies.map(({ icon, title, text, tone }, index) => (
               <FeatureCard
                 key={title}
                 icon={icon}
                 title={title}
                 description={text}
                 tone={tone}
+                image={editorialImages[index % editorialImages.length]}
               />
             ))}
           </div>
