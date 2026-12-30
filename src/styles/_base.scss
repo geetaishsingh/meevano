@@ -213,10 +213,15 @@ p {
 .page-transition {
   flex: 1 0 auto;
   width: 100%;
+  padding-top: 76px;
   display: flex;
   flex-direction: column;
   will-change: opacity, transform;
   animation: page-enter 420ms var(--ease-out) both;
+
+  @include down($bp-sm) {
+    padding-top: 68px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

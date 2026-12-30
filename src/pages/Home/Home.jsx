@@ -245,7 +245,6 @@ export default function Home() {
             playsInline
             aria-hidden="true"
           />
-          <ThreeAmbientField variant="hero" />
           <div className="hero-banner-dark__glow" aria-hidden="true" />
           <motion.div
             className="hero-visual__inner"

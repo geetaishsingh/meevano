@@ -100,7 +100,7 @@ export default function CapabilityShowcase() {
           </SmartLink>
         </div>
 
-        <div className="capability-accordion" role="tablist" aria-label="Digital practices">
+        <div className="capability-accordion" role="tablist" aria-label="Digital practices" data-stagger-grid>
           {capabilities.map((item) => {
             const Icon = item.icon;
             const isActive = item.id === activeId;
@@ -110,6 +110,7 @@ export default function CapabilityShowcase() {
                 key={item.id}
                 className={`capability-panel tone-${item.tone}${isActive ? " is-active" : ""}`}
                 onMouseEnter={() => setActiveId(item.id)}
+                data-stagger-item
               >
                 {/* Expanded View */}
                 <div

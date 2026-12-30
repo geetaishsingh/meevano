@@ -226,9 +226,9 @@ export default function Business() {
               Every plan is built to give you a complete, credible presence
               without technical overhead.
             </p>
-            <ul className="creator-checklist">
+            <ul className="creator-checklist" data-stagger-grid>
               {creatorBenefits.map((item) => (
-                <li key={item}>
+                <li key={item} data-stagger-item>
                   <CheckCircle2 size={18} aria-hidden="true" />
                   <span>{item}</span>
                 </li>
