@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { motion } from "motion/react";
 import MeevanoLogo from "../../ui/MeevanoLogo/MeevanoLogo";
 import SmartLink from "../../ui/SmartLink/SmartLink";
 import "./Footer.scss";
@@ -75,11 +76,35 @@ const socialLinks = [
   { label: "Email", href: "mailto:joinmeevano@gmail.com", icon: Mail },
 ];
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__main">
-        <div className="site-footer__brand">
+      <motion.div
+        className="site-footer__main"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
+        <motion.div className="site-footer__brand" variants={itemVariants}>
           <SmartLink to="/" aria-label="Meevano home">
             <MeevanoLogo variant="light" />
           </SmartLink>
@@ -102,32 +127,50 @@ export default function Footer() {
               <span>Shashila Vihar Second, Bulandshahr 203001, Uttar Pradesh</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         <div className="site-footer__groups">
           {footerGroups.map((group) => (
-            <div className="site-footer__group" key={group.title}>
+            <motion.div
+              className="site-footer__group"
+              key={group.title}
+              variants={itemVariants}
+            >
               <h2>{group.title}</h2>
               {group.links.map((link) => (
                 <SmartLink to={link.href} key={link.label}>
                   {link.label}
                 </SmartLink>
               ))}
-            </div>
+            </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <div className="site-footer__social">
+      <motion.div
+        className="site-footer__social"
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
         <span>Connect with Meevano</span>
         <div>
           {socialLinks.map(({ label, href, icon: Icon }) => (
-            <SmartLink to={href} aria-label={label} title={label} key={label}>
-              <Icon size={16} aria-hidden="true" />
-            </SmartLink>
+            <motion.span
+              key={label}
+              whileHover={{ y: -3, scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              style={{ display: "inline-flex" }}
+            >
+              <SmartLink to={href} aria-label={label} title={label}>
+                <Icon size={16} aria-hidden="true" />
+              </SmartLink>
+            </motion.span>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Meevano. All rights reserved.</span>

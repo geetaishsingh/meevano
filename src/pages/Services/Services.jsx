@@ -36,6 +36,8 @@ import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
+import { useLenis } from "../../components/motion/lenisContext";
+import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Services.scss";
 
 const categories = [
@@ -127,17 +129,25 @@ const serviceImages = [
 export default function Services() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const catalogTopRef = useRef(null);
+  const mainRef = useRef(null);
+  const lenis = useLenis();
+
+  usePageScrollAnimations(mainRef, [selectedCategory]);
 
   const handleCategorySelect = (categoryId) => {
     setSelectedCategory(categoryId);
     window.requestAnimationFrame(() => {
       if (!catalogTopRef.current) return;
       const headerOffset = window.innerWidth <= 768 ? 68 : 148;
-      const top =
-        catalogTopRef.current.getBoundingClientRect().top +
-        window.scrollY -
-        headerOffset;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      if (lenis) {
+        lenis.scrollTo(catalogTopRef.current, { offset: -headerOffset, duration: 0.9 });
+      } else {
+        const top =
+          catalogTopRef.current.getBoundingClientRect().top +
+          window.scrollY -
+          headerOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
     });
   };
 
@@ -147,7 +157,7 @@ export default function Services() {
       : categories.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <main className="services-page">
+    <main className="services-page" ref={mainRef}>
       <PageHero
         image="/images/hero-studio.jpg"
         eyebrowIcon={Grid2X2}
@@ -217,7 +227,7 @@ export default function Services() {
               title={category.title}
               description={category.description}
             />
-            <div className="services-category__grid">
+            <div className="services-category__grid" data-stagger-grid>
               {category.items.map(({ icon, title, description, tone }, itemIndex) => (
                 <FeatureCard
                   key={title}

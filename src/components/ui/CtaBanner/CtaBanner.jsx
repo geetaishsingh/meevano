@@ -1,4 +1,5 @@
 import { ArrowRight, Mail } from "lucide-react";
+import MagneticWrap from "../../motion/MagneticWrap";
 import SmartLink from "../SmartLink/SmartLink";
 import "./CtaBanner.scss";
 
@@ -17,7 +18,7 @@ export default function CtaBanner({
   variant = "dark",
 }) {
   return (
-    <section className={`ui-cta-banner is-${variant}`} id={id}>
+    <section className={`ui-cta-banner is-${variant}`} id={id} data-reveal-up>
       {Icon && (
         <div className="ui-cta-banner__icon" aria-hidden="true">
           <Icon size={28} />
@@ -38,10 +39,12 @@ export default function CtaBanner({
           </a>
         )}
         {actionLabel && actionHref && (
-          <SmartLink className="btn btn-white-pill" to={actionHref}>
-            <span>{actionLabel}</span>
-            <ArrowRight size={17} aria-hidden="true" />
-          </SmartLink>
+          <MagneticWrap strength={0.18}>
+            <SmartLink className="btn btn-white-pill" to={actionHref}>
+              <span>{actionLabel}</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </SmartLink>
+          </MagneticWrap>
         )}
       </div>
     </section>

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import AuthModal from "../../ui/AuthModal/AuthModal";
 import MeevanoLogo from "../../ui/MeevanoLogo/MeevanoLogo";
+import MagneticWrap from "../../motion/MagneticWrap";
 import "./Header.scss";
 
 const navLinks = [
@@ -17,7 +19,18 @@ const navLinks = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const closeOnEscape = (event) => {
@@ -44,7 +57,10 @@ export default function Header() {
 
   return (
     <>
-      <header className="site-header" ref={headerRef}>
+      <header
+        className={`site-header${scrolled ? " is-scrolled" : ""}`}
+        ref={headerRef}
+      >
         <div className="site-header__inner">
           <NavLink
             className="site-header__brand"
@@ -60,16 +76,36 @@ export default function Header() {
             className={`site-header__nav${menuOpen ? " is-open" : ""}`}
             aria-label="Primary navigation"
           >
-            {navLinks.map((link) => (
-              <NavLink
-                to={link.href}
-                end={link.href === "/"}
-                key={link.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname === link.href ||
+                    (link.href === "/legal-policies" && pathname === "/legal");
+
+              return (
+                <NavLink
+                  to={link.href}
+                  end={link.href === "/"}
+                  key={link.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="header-active-pill"
+                      className="site-header__active-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="site-header__nav-label">{link.label}</span>
+                </NavLink>
+              );
+            })}
 
             <div className="site-header__mobile-actions">
               <button
@@ -84,14 +120,16 @@ export default function Header() {
           </nav>
 
           <div className="site-header__actions">
-            <button
-              type="button"
-              className="btn site-header__cta"
-              onClick={openJoin}
-            >
-              <span>Join Meevano</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
+            <MagneticWrap strength={0.2}>
+              <button
+                type="button"
+                className="btn site-header__cta"
+                onClick={openJoin}
+              >
+                <span>Join Meevano</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </MagneticWrap>
           </div>
 
           <button
@@ -102,7 +140,18 @@ export default function Header() {
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={menuOpen ? "close" : "open"}
+                initial={{ opacity: 0, rotate: -45, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 45, scale: 0.8 }}
+                transition={{ duration: 0.16 }}
+                style={{ display: "grid", placeItems: "center" }}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </motion.span>
+            </AnimatePresence>
           </button>
         </div>
       </header>

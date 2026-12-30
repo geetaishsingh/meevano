@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
+import TiltCard from "../../motion/TiltCard";
 import SmartLink from "../SmartLink/SmartLink";
 import "./FeatureCard.scss";
 
 /**
  * Reusable visual card for services, support options, legal policies, and trust pillars.
- * Supports an optional `image` header and tone-matched ambient gradient styling.
+ * Enhanced with interactive 3D perspective tilt, specular glare, and scroll-triggered stagger.
  */
 export default function FeatureCard({
   icon: Icon,
@@ -49,13 +50,23 @@ export default function FeatureCard({
 
   const classes = `ui-feature-card is-${layout} tone-accent-${tone}${image ? " has-media" : ""}`;
 
-  if (href) {
-    return (
-      <SmartLink className={classes} to={href}>
-        {content}
-      </SmartLink>
-    );
-  }
-
-  return <article className={classes}>{content}</article>;
+  return (
+    <TiltCard
+      maxTilt={7}
+      scaleOnHover={1.025}
+      glareOpacity={0.18}
+      data-stagger-item
+      style={{ display: "flex", borderRadius: "18px" }}
+    >
+      {href ? (
+        <SmartLink className={classes} to={href} style={{ width: "100%" }}>
+          {content}
+        </SmartLink>
+      ) : (
+        <article className={classes} style={{ width: "100%" }}>
+          {content}
+        </article>
+      )}
+    </TiltCard>
+  );
 }

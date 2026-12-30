@@ -1,0 +1,37 @@
+.mv-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--teal-dark) 0%, var(--teal-bright) 60%, #5eead4 100%);
+  box-shadow: 0 0 12px rgba(45, 142, 145, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes mv-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .mv-scroll-progress {
+      animation: mv-grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-scroll-progress {
+    display: none;
+  }
+}

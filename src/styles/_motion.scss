@@ -1,11 +1,11 @@
 // ==========================================================================
-// Scroll-Driven & Compositor Motion Utilities
+// Scroll-Driven, Ambient Gradient & Compositor Motion Utilities
 // ==========================================================================
 
 @keyframes mv-reveal-up {
   from {
     opacity: 0;
-    transform: translateY(26px) scale(0.985);
+    transform: translateY(32px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -16,25 +16,118 @@
 @keyframes mv-float-gentle {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translateY(0) rotate(0deg);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-9px) rotate(0.6deg);
   }
 }
 
 @keyframes mv-pulse-ring {
   0% {
     transform: scale(0.9);
-    opacity: 0.75;
+    opacity: 0.85;
   }
   70% {
-    transform: scale(1.65);
+    transform: scale(1.85);
     opacity: 0;
   }
   100% {
-    transform: scale(1.65);
+    transform: scale(1.85);
     opacity: 0;
+  }
+}
+
+@keyframes mv-gradient-drift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes mv-shimmer-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+@keyframes mv-aura-breathe {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.12) translate3d(-12px, 10px, 0);
+    opacity: 1;
+  }
+}
+
+// Interactive button shimmer sweep & tactile press
+.btn {
+  position: relative;
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.32) 50%,
+        transparent 100%
+      );
+      transform: translateX(-150%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    &:hover::after {
+      animation: mv-shimmer-sweep 620ms var(--ease-out);
+    }
+  }
+}
+
+// Animated gradient text accent for <em> highlights
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual h1 em,
+  .ui-page-hero h1 em,
+  .metrics-section h2 em,
+  .solutions-grid-section h2 em,
+  .aurora-cta h2 em {
+    background: linear-gradient(110deg, #2d8e91 0%, #5eead4 45%, #38bdf8 75%, #2d8e91 100%);
+    background-size: 220% 220%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: mv-gradient-drift 6s ease-in-out infinite;
+  }
+
+  .ui-page-hero__glow,
+  .aurora-cta__glow,
+  .dark-pill-cta__glow {
+    animation: mv-aura-breathe 8s ease-in-out infinite;
+  }
+
+  .dot-live {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: mv-pulse-ring 2s ease-out infinite;
+    }
   }
 }
 

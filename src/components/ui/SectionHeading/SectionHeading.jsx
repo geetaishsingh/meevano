@@ -10,7 +10,7 @@ export default function SectionHeading({
   className = "",
 }) {
   return (
-    <div className={`ui-section-heading is-${align} ${className}`.trim()}>
+    <div className={`ui-section-heading is-${align} ${className}`.trim()} data-reveal-up>
       {eyebrow && <span className="ui-section-heading__eyebrow">{eyebrow}</span>}
       <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}

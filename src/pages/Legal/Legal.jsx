@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   BookOpen,
   Cookie,
@@ -16,6 +17,7 @@ import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import { editorialImages } from "../../utils/visualImages";
+import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Legal.scss";
 
 const policies = [
@@ -31,8 +33,11 @@ const policies = [
 ];
 
 export default function Legal() {
+  const mainRef = useRef(null);
+  usePageScrollAnimations(mainRef);
+
   return (
-    <main className="legal-page">
+    <main className="legal-page" ref={mainRef}>
       <PageHero
         image="/images/showcase-brand.jpg"
         eyebrowIcon={Scale}
@@ -63,7 +68,7 @@ export default function Legal() {
             title="Everything you need, in one place"
             description="Review the terms and protections that apply to using Meevano."
           />
-          <div className="legal-policies__grid">
+          <div className="legal-policies__grid" data-stagger-grid>
             {policies.map(({ icon, title, text, tone }, index) => (
               <FeatureCard
                 key={title}
@@ -78,7 +83,7 @@ export default function Legal() {
         </div>
       </section>
 
-      <section className="compliance-banner" id="compliance">
+      <section className="compliance-banner" id="compliance" data-reveal-up>
         <div className="compliance-banner__title">
           <BookOpen size={36} aria-hidden="true" />
           <div>

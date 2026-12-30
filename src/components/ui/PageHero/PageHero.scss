@@ -146,6 +146,10 @@
       font-size: 12px;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: mv-float-gentle 5s ease-in-out infinite;
+      }
     }
 
     &__glass {

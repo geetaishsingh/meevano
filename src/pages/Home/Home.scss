@@ -153,6 +153,11 @@ $solution-bars: (
       pointer-events: none;
     }
 
+    .mv-three-field {
+      z-index: 1;
+      opacity: 0.78;
+    }
+
     &__inner {
       @include container(820px);
       position: relative;

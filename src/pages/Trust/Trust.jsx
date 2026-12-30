@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   Award,
   CheckCircle2,
@@ -18,6 +19,7 @@ import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import { editorialImages } from "../../utils/visualImages";
+import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Trust.scss";
 
 const pillars = [
@@ -74,8 +76,11 @@ const reportingSteps = [
 ];
 
 export default function Trust() {
+  const mainRef = useRef(null);
+  usePageScrollAnimations(mainRef);
+
   return (
-    <main className="trust-page">
+    <main className="trust-page" ref={mainRef}>
       <PageHero
         image="/images/showcase-mobile.jpg"
         id="trust"
@@ -100,7 +105,7 @@ export default function Trust() {
         ]}
       />
 
-      <section className="trust-overview" aria-label="Trust commitments">
+      <section className="trust-overview" aria-label="Trust commitments" data-stagger-grid>
         {pillars.map(({ icon, title, text, tone }, index) => (
           <FeatureCard
             key={title}
@@ -120,9 +125,9 @@ export default function Trust() {
             title="Safety you can understand and trust"
             description="Our approach combines thoughtful platform controls with clear processes and responsive people."
           />
-          <div className="trust-commitments__grid">
+          <div className="trust-commitments__grid" data-stagger-grid>
             {protections.map(({ icon: Icon, title, text }, index) => (
-              <article className="commitment-card" key={title}>
+              <article className="commitment-card" key={title} data-stagger-item>
                 <div className="commitment-card__number">0{index + 1}</div>
                 <Icon size={30} aria-hidden="true" />
                 <h3>{title}</h3>
@@ -134,13 +139,13 @@ export default function Trust() {
       </section>
 
       <section className="trust-audiences">
-        <div className="trust-audiences__copy">
+        <div className="trust-audiences__copy" data-reveal-up>
           <span>Built for community</span>
           <h2>One trusted place for many ways to grow</h2>
         </div>
-        <div className="trust-audiences__grid">
+        <div className="trust-audiences__grid" data-stagger-grid>
           {audiences.map(({ icon: Icon, title, className }) => (
-            <div className={`audience-card is-${className}`} key={title}>
+            <div className={`audience-card is-${className}`} key={title} data-stagger-item>
               <Icon size={26} aria-hidden="true" />
               <span>{title}</span>
             </div>
@@ -150,7 +155,7 @@ export default function Trust() {
 
       <section className="trust-reporting" id="reporting">
         <div className="trust-reporting__inner">
-          <div className="trust-reporting__copy">
+          <div className="trust-reporting__copy" data-reveal-up>
             <span>Report responsibly</span>
             <h2>If something doesn&apos;t feel right, tell us.</h2>
             <p>
@@ -159,9 +164,9 @@ export default function Trust() {
             </p>
           </div>
 
-          <div className="trust-reporting__steps">
+          <div className="trust-reporting__steps" data-stagger-grid>
             {reportingSteps.map(({ number, title, text }) => (
-              <div className="report-step" key={number}>
+              <div className="report-step" key={number} data-stagger-item>
                 <span>{number}</span>
                 <div>
                   <h3>{title}</h3>

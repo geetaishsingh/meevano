@@ -1,0 +1,24 @@
+.mv-cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle,
+    rgba(94, 234, 212, 0.16) 0%,
+    rgba(45, 142, 145, 0.11) 26%,
+    rgba(25, 109, 114, 0.04) 50%,
+    transparent 72%
+  );
+  transition: opacity 280ms var(--ease-out);
+
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}

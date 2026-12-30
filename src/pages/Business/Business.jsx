@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   Briefcase,
@@ -23,6 +23,9 @@ import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import { editorialImages } from "../../utils/visualImages";
+import { usePageScrollAnimations } from "../../utils/gsapAnimations";
+import MagneticWrap from "../../components/motion/MagneticWrap";
+import TiltCard from "../../components/motion/TiltCard";
 import "./Business.scss";
 
 const creatorJourney = [
@@ -140,9 +143,11 @@ const paymentSteps = [
 
 export default function Business() {
   const [authMode, setAuthMode] = useState(null);
+  const mainRef = useRef(null);
+  usePageScrollAnimations(mainRef);
 
   return (
-    <main className="business-page">
+    <main className="business-page" ref={mainRef}>
       <PageHero
         image="/images/feature-handshake.jpg"
         eyebrowIcon={Briefcase}
@@ -174,9 +179,9 @@ export default function Business() {
             title="Four steps from setup to shared growth"
             description="Everything is structured so creators and brands can launch quickly and scale with confidence."
           />
-          <div className="business-journey__grid">
+          <div className="business-journey__grid" data-stagger-grid>
             {creatorJourney.map(({ icon, title, description, tone }, index) => (
-              <div className="journey-item" key={title}>
+              <div className="journey-item" key={title} data-stagger-item>
                 <span className="journey-item__step">0{index + 1}</span>
                 <FeatureCard
                   icon={icon}
@@ -198,7 +203,7 @@ export default function Business() {
               eyebrow="Revenue Model"
               title="Two ways Meevano earns"
             />
-            <div className="business-panel__cards">
+            <div className="business-panel__cards" data-stagger-grid>
               {revenueWays.map(({ icon, title, description, tone }) => (
                 <FeatureCard
                   key={title}
@@ -211,7 +216,7 @@ export default function Business() {
             </div>
           </div>
 
-          <div className="business-panel is-accent">
+          <div className="business-panel is-accent" data-reveal-up>
             <div className="business-panel__badge">
               <Gift size={20} aria-hidden="true" />
               <span>Included Value</span>
@@ -242,12 +247,20 @@ export default function Business() {
             align="center"
           />
 
-          <div className="pricing-grid">
+          <div className="pricing-grid" data-stagger-grid>
             {plans.map((plan) => (
-              <article
-                className={`pricing-card${plan.popular ? " is-popular" : ""}`}
+              <TiltCard
                 key={plan.name}
+                maxTilt={6}
+                scaleOnHover={1.02}
+                glareOpacity={0.16}
+                data-stagger-item
+                style={{ display: "flex", borderRadius: "20px" }}
               >
+                <article
+                  className={`pricing-card${plan.popular ? " is-popular" : ""}`}
+                  style={{ width: "100%" }}
+                >
                 {plan.popular && (
                   <span className="pricing-card__badge">
                     <Crown size={13} aria-hidden="true" />
@@ -277,15 +290,19 @@ export default function Business() {
                   })}
                 </ul>
 
-                <button
-                  type="button"
-                  className={`btn ${plan.popular ? "btn-primary" : "btn-secondary"}`}
-                  onClick={() => setAuthMode("join")}
-                >
-                  <span>Get Started</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
+                <MagneticWrap strength={0.16} style={{ width: "100%" }}>
+                  <button
+                    type="button"
+                    className={`btn ${plan.popular ? "btn-primary" : "btn-secondary"}`}
+                    onClick={() => setAuthMode("join")}
+                    style={{ width: "100%" }}
+                  >
+                    <span>Get Started</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </MagneticWrap>
               </article>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -298,9 +315,9 @@ export default function Business() {
             title="Transparent from checkout to payout"
             align="center"
           />
-          <div className="payment-steps">
+          <div className="payment-steps" data-stagger-grid>
             {paymentSteps.map(({ step, title, icon: Icon, tone }) => (
-              <div className="payment-step" key={step}>
+              <div className="payment-step" key={step} data-stagger-item>
                 <span className="payment-step__num">Step {step}</span>
                 <div className={`payment-step__icon tone-${tone}`} aria-hidden="true">
                   <Icon size={22} />

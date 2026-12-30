@@ -7,9 +7,27 @@
   z-index: 50;
   width: 100%;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
+  transition:
+    background-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+
+  &.is-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: var(--line-strong);
+    box-shadow: 0 10px 28px rgba(var(--ink-rgb), 0.08);
+
+    .site-header__inner {
+      height: 66px;
+    }
+
+    .site-header__brand .meevano-logo__img {
+      height: 46px;
+    }
+  }
 
   &__inner {
     @include container(1450px);
@@ -18,6 +36,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    transition: height 240ms var(--ease-out);
   }
 
   &__brand {
@@ -25,9 +44,15 @@
     display: inline-flex;
     align-items: center;
     border-radius: 8px;
+    transition: transform 220ms var(--ease-out);
+
+    &:hover {
+      transform: translateY(-1px);
+    }
 
     .meevano-logo__img {
       height: 54px;
+      transition: height 240ms var(--ease-out);
     }
   }
 
@@ -56,10 +81,24 @@
 
       &[aria-current="page"] {
         color: var(--ink);
-        background: #bfe7e4;
+        background: transparent;
         font-weight: 700;
       }
     }
+  }
+
+  &__active-pill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: var(--radius-pill);
+    background: #bfe7e4;
+    pointer-events: none;
+  }
+
+  &__nav-label {
+    position: relative;
+    z-index: 1;
   }
 
   &__actions {

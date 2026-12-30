@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import { motion } from "motion/react";
 import SmartLink from "../SmartLink/SmartLink";
 import "./CapabilityShowcase.scss";
 
@@ -86,7 +87,7 @@ export default function CapabilityShowcase() {
   const [activeId, setActiveId] = useState("websites");
 
   return (
-    <section className="capability-showcase" aria-labelledby="showcase-heading" data-reveal>
+    <section className="capability-showcase" aria-labelledby="showcase-heading" data-reveal-up>
       <div className="capability-showcase__inner">
         <div className="capability-showcase__header">
           <div>
@@ -125,10 +126,23 @@ export default function CapabilityShowcase() {
                   />
                   <div className="capability-panel__scrim" aria-hidden="true" />
 
-                  <div className="capability-panel__content">
-                    <span className="capability-panel__icon" aria-hidden="true">
+                  <motion.div
+                    className="capability-panel__content"
+                    animate={
+                      isActive
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0.4, y: 8 }
+                    }
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <motion.span
+                      className="capability-panel__icon"
+                      aria-hidden="true"
+                      animate={isActive ? { scale: 1, rotate: 0 } : { scale: 0.85, rotate: -8 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                    >
                       <Icon size={20} />
-                    </span>
+                    </motion.span>
                     <div className="capability-panel__text">
                       <span className="capability-panel__sub">{item.subtitle}</span>
                       <h3>{item.title}</h3>
@@ -142,7 +156,7 @@ export default function CapabilityShowcase() {
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </SmartLink>
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
 
                 {/* Collapsed Spine Tab */}

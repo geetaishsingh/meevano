@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -21,6 +22,7 @@ import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
 import { editorialImages } from "../../utils/visualImages";
+import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Information.scss";
 
 const quickStartItems = [
@@ -87,8 +89,11 @@ const promises = [
 ];
 
 export default function Information() {
+  const mainRef = useRef(null);
+  usePageScrollAnimations(mainRef);
+
   return (
-    <main className="info-page">
+    <main className="info-page" ref={mainRef}>
       <PageHero
         image="/images/banner-team.jpg"
         eyebrowIcon={Headset}
@@ -120,9 +125,9 @@ export default function Information() {
             description="Start with a resource, send a request, or speak directly with our team."
           />
 
-          <div className="info-support__start">
+          <div className="info-support__start" data-stagger-grid>
             {quickStartItems.map(({ icon: Icon, eyebrow, title, href }) => (
-              <SmartLink to={href} className="start-card" key={title}>
+              <SmartLink to={href} className="start-card" key={title} data-stagger-item>
                 <Icon size={22} aria-hidden="true" />
                 <div>
                   <span>{eyebrow}</span>
@@ -133,7 +138,7 @@ export default function Information() {
             ))}
           </div>
 
-          <div className="info-support__grid">
+          <div className="info-support__grid" data-stagger-grid>
             {supportItems.map(({ icon, title, text, href, tone }, index) => (
               <FeatureCard
                 key={title}
@@ -159,9 +164,9 @@ export default function Information() {
           <p>Browse the questions people ask most often.</p>
         </div>
 
-        <div className="info-popular__grid">
+        <div className="info-popular__grid" data-stagger-grid>
           {popularTopics.map(({ title, text, href }) => (
-            <SmartLink className="popular-card" to={href} key={title}>
+            <SmartLink className="popular-card" to={href} key={title} data-stagger-item>
               <BookOpen size={20} aria-hidden="true" />
               <div>
                 <h3>{title}</h3>
@@ -173,9 +178,9 @@ export default function Information() {
         </div>
       </section>
 
-      <section className="info-promises" aria-label="Support service information">
+      <section className="info-promises" aria-label="Support service information" data-stagger-grid>
         {promises.map(({ icon: Icon, title, text }) => (
-          <article key={title}>
+          <article key={title} data-stagger-item>
             <Icon size={24} aria-hidden="true" />
             <div>
               <h3>{title}</h3>
@@ -185,7 +190,7 @@ export default function Information() {
         ))}
       </section>
 
-      <section className="info-updates" id="updates">
+      <section className="info-updates" id="updates" data-reveal-up>
         <div>
           <span>Stay informed</span>
           <h2>News &amp; Updates</h2>
