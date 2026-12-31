@@ -289,6 +289,7 @@ $solution-bars: (
     box-shadow: var(--shadow-md);
     transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
 
+    .ui-lazy-image,
     img {
       position: absolute;
       inset: 0;
@@ -355,6 +356,7 @@ $solution-bars: (
     display: flex;
     align-items: center;
 
+    .ui-lazy-image,
     img {
       position: absolute;
       inset: 0;
@@ -497,6 +499,7 @@ $solution-bars: (
     padding: 20px;
     color: var(--white);
 
+    .ui-lazy-image,
     img {
       position: absolute;
       inset: 0;

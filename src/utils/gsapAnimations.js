@@ -173,10 +173,10 @@ export function usePageScrollAnimations(containerRef, deps = []) {
       return () => ctx.revert();
     });
 
-    // Refresh ScrollTrigger after route transition (420ms) and lazy image layout settle
-    const t1 = window.setTimeout(() => ScrollTrigger.refresh(), 220);
-    const t2 = window.setTimeout(() => ScrollTrigger.refresh(), 550);
-    const t3 = window.setTimeout(() => ScrollTrigger.refresh(), 1100);
+    // Refresh ScrollTrigger after route mount and lazy image layout settle
+    const t1 = window.setTimeout(() => ScrollTrigger.refresh(), 100);
+    const t2 = window.setTimeout(() => ScrollTrigger.refresh(), 450);
+    const t3 = window.setTimeout(() => ScrollTrigger.refresh(), 1000);
 
     return () => {
       window.clearTimeout(t1);

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import AuthModal from "../../ui/AuthModal/AuthModal";
 import MeevanoLogo from "../../ui/MeevanoLogo/MeevanoLogo";
 import MagneticWrap from "../../motion/MagneticWrap";
 import "./Header.scss";
+
+const AuthModal = lazy(() => import("../../ui/AuthModal/AuthModal"));
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -156,10 +157,14 @@ export default function Header() {
         </div>
       </header>
 
-      <AuthModal
-        open={authOpen}
-        onClose={() => setAuthOpen(false)}
-      />
+      {authOpen && (
+        <Suspense fallback={null}>
+          <AuthModal
+            open={authOpen}
+            onClose={() => setAuthOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

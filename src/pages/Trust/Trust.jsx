@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, useRef } from "react";
 import {
   Award,
   CheckCircle2,
@@ -14,21 +14,22 @@ import {
   UserRound,
   Users,
 } from "lucide-react";
-import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
-import { editorialImages } from "../../utils/visualImages";
+import ViewportSection from "../../components/ui/ViewportSection/ViewportSection";
 import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Trust.scss";
 
+const CtaBanner = lazy(() => import("../../components/ui/CtaBanner/CtaBanner"));
+
 const pillars = [
-  { icon: ShieldCheck, title: "Safe & secure", text: "Account safeguards and platform controls help protect every interaction.", tone: "teal" },
-  { icon: Eye, title: "Clear & transparent", text: "Straightforward policies explain how decisions are made and actions are handled.", tone: "blue" },
-  { icon: Award, title: "Built for reliability", text: "Consistent standards help creators and businesses collaborate with confidence.", tone: "green" },
-  { icon: Users, title: "Verified & genuine", text: "We promote authentic creators, businesses, and collaborations.", tone: "violet" },
-  { icon: LockKeyhole, title: "Privacy first", text: "We respect your privacy and keep your information confidential.", tone: "amber" },
-  { icon: Headset, title: "Dedicated support", text: "Our team is here to help whenever you need assistance.", tone: "teal" },
+  { icon: ShieldCheck, title: "Safe & secure", text: "Account safeguards and platform controls help protect every interaction.", tone: "teal", image: "/images/website-security-monitoring.jpg" },
+  { icon: Eye, title: "Clear & transparent", text: "Straightforward policies explain how decisions are made and actions are handled.", tone: "blue", image: "/images/iso-compliance-standards.jpg" },
+  { icon: Award, title: "Built for reliability", text: "Consistent standards help creators and businesses collaborate with confidence.", tone: "green", image: "/images/performance.jpg" },
+  { icon: Users, title: "Verified & genuine", text: "We promote authentic creators, businesses, and collaborations.", tone: "violet", image: "/images/biometric-security.jpg" },
+  { icon: LockKeyhole, title: "Privacy first", text: "We respect your privacy and keep your information confidential.", tone: "amber", image: "/images/data-protection.jpg" },
+  { icon: Headset, title: "Dedicated support", text: "Our team is here to help whenever you need assistance.", tone: "teal", image: "/images/team-support.jpg" },
 ];
 
 const protections = [
@@ -82,7 +83,7 @@ export default function Trust() {
   return (
     <main className="trust-page" ref={mainRef}>
       <PageHero
-        image="/images/showcase-mobile.jpg"
+        image="/images/biometric-security.jpg"
         id="trust"
         eyebrowIcon={ShieldCheck}
         eyebrow="Trust & Safety"
@@ -106,14 +107,14 @@ export default function Trust() {
       />
 
       <section className="trust-overview" aria-label="Trust commitments" data-stagger-grid>
-        {pillars.map(({ icon, title, text, tone }, index) => (
+        {pillars.map(({ icon, title, text, tone, image }) => (
           <FeatureCard
             key={title}
             icon={icon}
             title={title}
             description={text}
             tone={tone}
-            image={editorialImages[index % editorialImages.length]}
+            image={image}
           />
         ))}
       </section>
@@ -178,16 +179,18 @@ export default function Trust() {
         </div>
       </section>
 
-      <CtaBanner
-        id="contact"
-        icon={MessageSquareWarning}
-        title="Have a trust or safety concern?"
-        description="Our team takes every report seriously."
-        email="joinmeevano@gmail.com"
-        actionLabel="Report a concern"
-        actionHref="mailto:joinmeevano@gmail.com"
-        variant="slate"
-      />
+      <ViewportSection minHeight={260}>
+        <CtaBanner
+          id="contact"
+          icon={MessageSquareWarning}
+          title="Have a trust or safety concern?"
+          description="Our team takes every report seriously."
+          email="joinmeevano@gmail.com"
+          actionLabel="Report a concern"
+          actionHref="mailto:joinmeevano@gmail.com"
+          variant="slate"
+        />
+      </ViewportSection>
     </main>
   );
 }

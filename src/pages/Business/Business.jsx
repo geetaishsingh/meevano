@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import {
   ArrowRight,
   Briefcase,
@@ -17,16 +17,17 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import AuthModal from "../../components/ui/AuthModal/AuthModal";
-import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
-import { editorialImages } from "../../utils/visualImages";
+import ViewportSection from "../../components/ui/ViewportSection/ViewportSection";
 import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import MagneticWrap from "../../components/motion/MagneticWrap";
 import TiltCard from "../../components/motion/TiltCard";
 import "./Business.scss";
+
+const AuthModal = lazy(() => import("../../components/ui/AuthModal/AuthModal"));
+const CtaBanner = lazy(() => import("../../components/ui/CtaBanner/CtaBanner"));
 
 const creatorJourney = [
   {
@@ -34,24 +35,28 @@ const creatorJourney = [
     title: "Join Meevano",
     description: "Sign up and tell us about your brand, goals, and audience.",
     tone: "teal",
+    image: "/images/creators.jpg",
   },
   {
     icon: Laptop,
     title: "Get Your Website",
     description: "We create and configure your personal or business website for you.",
     tone: "blue",
+    image: "/images/studio-site.jpg",
   },
   {
     icon: Rocket,
     title: "Grow Your Brand",
     description: "Use your site to showcase work, sell offerings, and get bookings.",
     tone: "indigo",
+    image: "/images/digital-marketing-growth.jpg",
   },
   {
     icon: Handshake,
     title: "Earn Together",
     description: "Grow sustainably through transparent subscriptions and commissions.",
     tone: "green",
+    image: "/images/partnership-model-1.jpg",
   },
 ];
 
@@ -149,7 +154,7 @@ export default function Business() {
   return (
     <main className="business-page" ref={mainRef}>
       <PageHero
-        image="/images/feature-handshake.jpg"
+        image="/images/partnership-model-2.jpg"
         eyebrowIcon={Briefcase}
         eyebrow="Business Model"
         title={
@@ -180,7 +185,7 @@ export default function Business() {
             description="Everything is structured so creators and brands can launch quickly and scale with confidence."
           />
           <div className="business-journey__grid" data-stagger-grid>
-            {creatorJourney.map(({ icon, title, description, tone }, index) => (
+            {creatorJourney.map(({ icon, title, description, tone, image }, index) => (
               <div className="journey-item" key={title} data-stagger-item>
                 <span className="journey-item__step">0{index + 1}</span>
                 <FeatureCard
@@ -188,7 +193,7 @@ export default function Business() {
                   title={title}
                   description={description}
                   tone={tone}
-                  image={editorialImages[index % editorialImages.length]}
+                  image={image}
                 />
               </div>
             ))}
@@ -329,20 +334,26 @@ export default function Business() {
         </div>
       </section>
 
-      <CtaBanner
-        eyebrow="Partner with Meevano"
-        title="Build your online presence with Meevano"
-        description="Get your personal website, access powerful tools, and grow your brand with a clear and transparent business model."
-        email="joinmeevano@gmail.com"
-        actionLabel="Explore services"
-        actionHref="/services"
-      />
+      <ViewportSection minHeight={260}>
+        <CtaBanner
+          eyebrow="Partner with Meevano"
+          title="Build your online presence with Meevano"
+          description="Get your personal website, access powerful tools, and grow your brand with a clear and transparent business model."
+          email="joinmeevano@gmail.com"
+          actionLabel="Explore services"
+          actionHref="/services"
+        />
+      </ViewportSection>
 
-      <AuthModal
-        mode={authMode}
-        onClose={() => setAuthMode(null)}
-        onSwitchMode={(next) => setAuthMode(next)}
-      />
+      {authMode !== null && (
+        <Suspense fallback={null}>
+          <AuthModal
+            mode={authMode}
+            onClose={() => setAuthMode(null)}
+            onSwitchMode={(next) => setAuthMode(next)}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

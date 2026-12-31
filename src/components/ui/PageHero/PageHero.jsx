@@ -43,6 +43,7 @@ const itemVariants = {
  */
 export default function PageHero({
   id,
+  variant = "dark",
   eyebrowIcon: EyebrowIcon,
   eyebrow,
   title,
@@ -54,7 +55,7 @@ export default function PageHero({
   statusTitle,
   statusSubtitle,
   highlights = defaultHighlights,
-  image = "/images/hero-studio.jpg",
+  image = "/images/studio-site.jpg",
 }) {
   const stageRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -83,7 +84,7 @@ export default function PageHero({
   };
 
   return (
-    <section className="ui-page-hero" id={id}>
+    <section className={`ui-page-hero is-${variant}`} id={id}>
       <div className="ui-page-hero__glow" aria-hidden="true" />
       <div className="ui-page-hero__inner">
         <motion.div

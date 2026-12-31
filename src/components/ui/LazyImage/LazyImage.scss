@@ -1,0 +1,59 @@
+@use "../../../styles/tokens" as *;
+
+@keyframes lazy-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ui-lazy-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--mint-soft);
+
+  &__skeleton {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--mint) 0%,
+      var(--mint-soft) 45%,
+      var(--mint) 90%
+    );
+    background-size: 200% 100%;
+    animation: lazy-shimmer 1.4s ease-in-out infinite;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.32s ease;
+
+    &.is-loaded {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-lazy-image {
+    &__skeleton {
+      animation: none;
+    }
+
+    &__img {
+      transition: none;
+    }
+  }
+}

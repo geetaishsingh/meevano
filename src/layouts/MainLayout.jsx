@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import Header from "../components/layout/Header/Header";
 import Footer from "../components/layout/Footer/Footer";
 import PageSkeleton from "../components/ui/PageSkeleton/PageSkeleton";
@@ -42,20 +42,17 @@ function LayoutShell() {
       <ScrollProgressBar />
       <CursorSpotlight />
       <Header />
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={pathname}
-          className="page-transition"
-          initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.978 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -16, scale: 0.985 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Suspense fallback={<PageSkeleton />}>
-            <Outlet />
-          </Suspense>
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        key={pathname}
+        className="page-transition"
+        initial={reducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Suspense fallback={<PageSkeleton />}>
+          <Outlet />
+        </Suspense>
+      </motion.div>
       <Footer />
     </>
   );

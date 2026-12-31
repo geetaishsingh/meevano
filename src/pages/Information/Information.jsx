@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, useRef } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -16,14 +16,16 @@ import {
   ShieldCheck,
   Star,
 } from "lucide-react";
-import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
+import ProgressiveGrid from "../../components/ui/ProgressiveGrid/ProgressiveGrid";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
-import { editorialImages } from "../../utils/visualImages";
+import ViewportSection from "../../components/ui/ViewportSection/ViewportSection";
 import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Information.scss";
+
+const CtaBanner = lazy(() => import("../../components/ui/CtaBanner/CtaBanner"));
 
 const quickStartItems = [
   {
@@ -47,18 +49,18 @@ const quickStartItems = [
 ];
 
 const supportItems = [
-  { icon: MessageCircle, title: "FAQs", text: "Find quick answers to common questions.", href: "#popular-heading", tone: "violet" },
-  { icon: BookOpen, title: "Help Center", text: "Browse guides, tutorials, and helpful resources.", href: "#popular-heading", tone: "teal" },
-  { icon: Phone, title: "Contact Us", text: "Call +91 8279895778 for any query or assistance.", href: "tel:+918279895778", tone: "blue" },
-  { icon: MessageCircle, title: "WhatsApp Support", text: "Get instant help and quick responses on +91 8279895778.", href: "https://wa.me/918279895778", tone: "green" },
-  { icon: Mail, title: "Email Support", text: "Send us an email at joinmeevano@gmail.com.", href: "mailto:joinmeevano@gmail.com", tone: "violet" },
-  { icon: CalendarCheck, title: "Book a Consultation", text: "Schedule a one-on-one session with our experts.", href: "/services", tone: "teal" },
-  { icon: FilePenLine, title: "Submit an Enquiry", text: "Have a question or request? Send us your enquiry.", href: "mailto:joinmeevano@gmail.com", tone: "blue" },
-  { icon: Settings, title: "Technical Support", text: "Get expert help for technical issues and setup.", href: "mailto:joinmeevano@gmail.com", tone: "violet" },
-  { icon: AlertTriangle, title: "Report a Problem", text: "Let us know about an issue so we can address it.", href: "/trust#reporting", tone: "orange" },
-  { icon: Star, title: "Feedback & Suggestions", text: "Share your ideas to help us improve Meevano.", href: "mailto:joinmeevano@gmail.com", tone: "pink" },
-  { icon: Rocket, title: "Getting Started Guide", text: "A simple guide to start using Meevano step by step.", href: "/#how-it-works", tone: "teal" },
-  { icon: Layers, title: "Services & Resources", text: "Explore platform capabilities and service guides.", href: "/services", tone: "blue" },
+  { icon: MessageCircle, title: "FAQs", text: "Find quick answers to common questions.", href: "#popular-heading", tone: "violet", image: "/images/editorial-reading.jpg" },
+  { icon: BookOpen, title: "Help Center", text: "Browse guides, tutorials, and helpful resources.", href: "#popular-heading", tone: "teal", image: "/images/content-management.jpg" },
+  { icon: Phone, title: "Contact Us", text: "Call +91 8279895778 for any query or assistance.", href: "tel:+918279895778", tone: "blue", image: "/images/team-support.jpg" },
+  { icon: MessageCircle, title: "WhatsApp Support", text: "Get instant help and quick responses on +91 8279895778.", href: "https://wa.me/918279895778", tone: "green", image: "/images/messaging-newsletter.jpg" },
+  { icon: Mail, title: "Email Support", text: "Send us an email at joinmeevano@gmail.com.", href: "mailto:joinmeevano@gmail.com", tone: "violet", image: "/images/contact-lead-management.jpg" },
+  { icon: CalendarCheck, title: "Book a Consultation", text: "Schedule a one-on-one session with our experts.", href: "/services", tone: "teal", image: "/images/appointment-booking.jpg" },
+  { icon: FilePenLine, title: "Submit an Enquiry", text: "Have a question or request? Send us your enquiry.", href: "mailto:joinmeevano@gmail.com", tone: "blue", image: "/images/crm.jpg" },
+  { icon: Settings, title: "Technical Support", text: "Get expert help for technical issues and setup.", href: "mailto:joinmeevano@gmail.com", tone: "violet", image: "/images/website-maintenance.jpg" },
+  { icon: AlertTriangle, title: "Report a Problem", text: "Let us know about an issue so we can address it.", href: "/trust#reporting", tone: "orange", image: "/images/live-monitoring.jpg" },
+  { icon: Star, title: "Feedback & Suggestions", text: "Share your ideas to help us improve Meevano.", href: "mailto:joinmeevano@gmail.com", tone: "pink", image: "/images/product-roadmap-team.jpg" },
+  { icon: Rocket, title: "Getting Started Guide", text: "A simple guide to start using Meevano step by step.", href: "/#how-it-works", tone: "teal", image: "/images/ai-automation-small-business.jpg" },
+  { icon: Layers, title: "Services & Resources", text: "Explore platform capabilities and service guides.", href: "/services", tone: "blue", image: "/images/fully-managed-services.jpg" },
 ];
 
 const popularTopics = [
@@ -95,7 +97,7 @@ export default function Information() {
   return (
     <main className="info-page" ref={mainRef}>
       <PageHero
-        image="/images/banner-team.jpg"
+        image="/images/team-support.jpg"
         eyebrowIcon={Headset}
         eyebrow="Information & support"
         title={
@@ -138,8 +140,13 @@ export default function Information() {
             ))}
           </div>
 
-          <div className="info-support__grid" data-stagger-grid>
-            {supportItems.map(({ icon, title, text, href, tone }, index) => (
+          <ProgressiveGrid
+            items={supportItems}
+            initialCount={6}
+            batchSize={6}
+            className="info-support__grid"
+            data-stagger-grid
+            renderItem={({ icon, title, text, href, tone, image }) => (
               <FeatureCard
                 key={title}
                 icon={icon}
@@ -147,10 +154,10 @@ export default function Information() {
                 description={text}
                 href={href}
                 tone={tone}
-                image={editorialImages[index % editorialImages.length]}
+                image={image}
               />
-            ))}
-          </div>
+            )}
+          />
         </div>
       </section>
 
@@ -202,16 +209,18 @@ export default function Information() {
         </SmartLink>
       </section>
 
-      <CtaBanner
-        icon={Headset}
-        eyebrow="Still need help?"
-        title="Our support team is ready."
-        description="A dedicated team is available at Shashila Vihar Second, Bulandshahr 203001, Uttar Pradesh, or online."
-        email="joinmeevano@gmail.com"
-        actionLabel="Get support now"
-        actionHref="mailto:joinmeevano@gmail.com"
-        variant="slate"
-      />
+      <ViewportSection minHeight={260}>
+        <CtaBanner
+          icon={Headset}
+          eyebrow="Still need help?"
+          title="Our support team is ready."
+          description="A dedicated team is available at Shashila Vihar Second, Bulandshahr 203001, Uttar Pradesh, or online."
+          email="joinmeevano@gmail.com"
+          actionLabel="Get support now"
+          actionHref="mailto:joinmeevano@gmail.com"
+          variant="slate"
+        />
+      </ViewportSection>
     </main>
   );
 }

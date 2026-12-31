@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { motion } from "motion/react";
+import LazyImage from "../LazyImage/LazyImage";
 import SmartLink from "../SmartLink/SmartLink";
 import "./CapabilityShowcase.scss";
 
@@ -21,7 +22,7 @@ const capabilities = [
     subtitle: "Custom Sites & Portfolios",
     description:
       "Personal websites, creator hubs, and business storefronts crafted for instant desktop and mobile impact.",
-    image: "/images/hero-studio.jpg",
+    image: "/images/studio-site.jpg",
     tone: "indigo",
     icon: Globe,
     href: "/services#website-development",
@@ -32,7 +33,7 @@ const capabilities = [
     subtitle: "Visual Systems & Story",
     description:
       "Distinctive color systems, typography, and profile positioning that make your name unforgettable.",
-    image: "/images/showcase-brand.jpg",
+    image: "/images/brand-identity.jpg",
     tone: "royal",
     icon: Palette,
     href: "/services#branding-growth",
@@ -43,7 +44,7 @@ const capabilities = [
     subtitle: "Storefronts & Payments",
     description:
       "High-converting product showcases, checkout flows, and integrated payment gateways ready to sell.",
-    image: "/images/showcase-commerce.jpg",
+    image: "/images/ecommerce.jpg",
     tone: "azure",
     icon: ShoppingBag,
     href: "/services#website-development",
@@ -54,7 +55,7 @@ const capabilities = [
     subtitle: "Search & Analytics",
     description:
       "Technical SEO, Core Web Vitals speed, and live analytics built for steady organic discovery.",
-    image: "/images/showcase-analytics.jpg",
+    image: "/images/seo-analysis.jpg",
     tone: "cyan",
     icon: TrendingUp,
     href: "/services#branding-growth",
@@ -65,7 +66,7 @@ const capabilities = [
     subtitle: "Leads & Scheduling",
     description:
       "Capture leads, automate appointment booking, and sync newsletters directly from your site.",
-    image: "/images/showcase-mobile.jpg",
+    image: "/images/mobile-crm.jpg",
     tone: "teal",
     icon: Users,
     href: "/services#business-engagement",
@@ -76,7 +77,7 @@ const capabilities = [
     subtitle: "Hosting & 24/7 Security",
     description:
       "Domains, SSL, daily backups, and proactive monitoring—all handled by our team.",
-    image: "/images/hero-creator.jpg",
+    image: "/images/fully-managed-services.jpg",
     tone: "emerald",
     icon: ShieldCheck,
     href: "/services#website-management",
@@ -85,6 +86,17 @@ const capabilities = [
 
 export default function CapabilityShowcase() {
   const [activeId, setActiveId] = useState("websites");
+  const [loadedIds, setLoadedIds] = useState(() => new Set(["websites"]));
+
+  const activatePanel = (id) => {
+    setActiveId(id);
+    setLoadedIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
 
   return (
     <section className="capability-showcase" aria-labelledby="showcase-heading" data-reveal-up>
@@ -109,7 +121,7 @@ export default function CapabilityShowcase() {
               <div
                 key={item.id}
                 className={`capability-panel tone-${item.tone}${isActive ? " is-active" : ""}`}
-                onMouseEnter={() => setActiveId(item.id)}
+                onMouseEnter={() => activatePanel(item.id)}
                 data-stagger-item
               >
                 {/* Expanded View */}
@@ -119,12 +131,14 @@ export default function CapabilityShowcase() {
                   aria-label={item.title}
                   aria-hidden={!isActive}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="capability-panel__img"
-                  />
+                  {(isActive || loadedIds.has(item.id)) && (
+                    <LazyImage
+                      src={item.image}
+                      alt={item.title}
+                      priority={isActive}
+                      wrapperClassName="capability-panel__img"
+                    />
+                  )}
                   <div className="capability-panel__scrim" aria-hidden="true" />
 
                   <motion.div
@@ -167,8 +181,8 @@ export default function CapabilityShowcase() {
                   aria-selected={isActive}
                   tabIndex={isActive ? -1 : 0}
                   className="capability-panel__spine"
-                  onClick={() => setActiveId(item.id)}
-                  onFocus={() => setActiveId(item.id)}
+                  onClick={() => activatePanel(item.id)}
+                  onFocus={() => activatePanel(item.id)}
                 >
                   <span className="capability-panel__spine-icon" aria-hidden="true">
                     <Layers size={15} />

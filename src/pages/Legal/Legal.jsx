@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, useRef } from "react";
 import {
   BookOpen,
   Cookie,
@@ -12,24 +12,26 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from "lucide-react";
-import CtaBanner from "../../components/ui/CtaBanner/CtaBanner";
 import FeatureCard from "../../components/ui/FeatureCard/FeatureCard";
 import PageHero from "../../components/ui/PageHero/PageHero";
+import ProgressiveGrid from "../../components/ui/ProgressiveGrid/ProgressiveGrid";
 import SectionHeading from "../../components/ui/SectionHeading/SectionHeading";
-import { editorialImages } from "../../utils/visualImages";
+import ViewportSection from "../../components/ui/ViewportSection/ViewportSection";
 import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import "./Legal.scss";
 
+const CtaBanner = lazy(() => import("../../components/ui/CtaBanner/CtaBanner"));
+
 const policies = [
-  { icon: FileText, title: "Terms & Conditions", text: "The rules and conditions for using Meevano and its services.", tone: "blue" },
-  { icon: ShieldCheck, title: "Privacy Policy", text: "How we collect, use, and protect your personal information.", tone: "green" },
-  { icon: Cookie, title: "Cookie Policy", text: "Information about cookies and similar technologies we use.", tone: "amber" },
-  { icon: Copyright, title: "Copyright Policy", text: "Guidelines for content ownership, permissions, and use.", tone: "violet" },
-  { icon: Scale, title: "Terms of Service", text: "Service rules, user responsibilities, and acceptable use.", tone: "teal" },
-  { icon: Layers, title: "Intellectual Property", text: "Our trademarks, brand assets, and content protections.", tone: "blue" },
-  { icon: ShieldAlert, title: "Disclaimer", text: "Important limitations, responsibilities, and notices.", tone: "pink" },
-  { icon: Handshake, title: "Refund & Cancellation", text: "Our policies for refunds, cancellations, and service changes.", tone: "orange" },
-  { icon: LockKeyhole, title: "Data Protection", text: "Measures we take to keep your personal data safe and secure.", tone: "violet" },
+  { icon: FileText, title: "Terms & Conditions", text: "The rules and conditions for using Meevano and its services.", tone: "blue", image: "/images/terms-conditions.jpg" },
+  { icon: ShieldCheck, title: "Privacy Policy", text: "How we collect, use, and protect your personal information.", tone: "green", image: "/images/privacy-policy.jpg" },
+  { icon: Cookie, title: "Cookie Policy", text: "Information about cookies and similar technologies we use.", tone: "amber", image: "/images/cookie-policy.jpg" },
+  { icon: Copyright, title: "Copyright Policy", text: "Guidelines for content ownership, permissions, and use.", tone: "violet", image: "/images/copyrights.jpg" },
+  { icon: Scale, title: "Terms of Service", text: "Service rules, user responsibilities, and acceptable use.", tone: "teal", image: "/images/terms-of-service.jpg" },
+  { icon: Layers, title: "Intellectual Property", text: "Our trademarks, brand assets, and content protections.", tone: "blue", image: "/images/intellectual-property.jpg" },
+  { icon: ShieldAlert, title: "Disclaimer", text: "Important limitations, responsibilities, and notices.", tone: "pink", image: "/images/disclaimers.jpg" },
+  { icon: Handshake, title: "Refund & Cancellation", text: "Our policies for refunds, cancellations, and service changes.", tone: "orange", image: "/images/refund-cancellation.jpg" },
+  { icon: LockKeyhole, title: "Data Protection", text: "Measures we take to keep your personal data safe and secure.", tone: "violet", image: "/images/data-protection.jpg" },
 ];
 
 export default function Legal() {
@@ -39,7 +41,7 @@ export default function Legal() {
   return (
     <main className="legal-page" ref={mainRef}>
       <PageHero
-        image="/images/showcase-brand.jpg"
+        image="/images/iso-compliance-standards.jpg"
         eyebrowIcon={Scale}
         eyebrow="Legal"
         title={
@@ -68,18 +70,23 @@ export default function Legal() {
             title="Everything you need, in one place"
             description="Review the terms and protections that apply to using Meevano."
           />
-          <div className="legal-policies__grid" data-stagger-grid>
-            {policies.map(({ icon, title, text, tone }, index) => (
+          <ProgressiveGrid
+            items={policies}
+            initialCount={6}
+            batchSize={3}
+            className="legal-policies__grid"
+            data-stagger-grid
+            renderItem={({ icon, title, text, tone, image }) => (
               <FeatureCard
                 key={title}
                 icon={icon}
                 title={title}
                 description={text}
                 tone={tone}
-                image={editorialImages[index % editorialImages.length]}
+                image={image}
               />
-            ))}
-          </div>
+            )}
+          />
         </div>
       </section>
 
@@ -97,7 +104,8 @@ export default function Legal() {
         </p>
       </section>
 
-      <CtaBanner
+      <ViewportSection minHeight={260}>
+        <CtaBanner
         id="legal-contact"
         icon={Headset}
         eyebrow="Legal support"
@@ -108,6 +116,7 @@ export default function Legal() {
         actionHref="mailto:joinmeevano@gmail.com"
         variant="slate"
       />
+      </ViewportSection>
     </main>
   );
 }

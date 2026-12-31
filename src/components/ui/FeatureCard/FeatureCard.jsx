@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import TiltCard from "../../motion/TiltCard";
+import LazyImage from "../LazyImage/LazyImage";
 import SmartLink from "../SmartLink/SmartLink";
 import "./FeatureCard.scss";
 
@@ -21,7 +22,7 @@ export default function FeatureCard({
     <>
       {image && (
         <div className="ui-feature-card__media">
-          <img src={image} alt={title} loading="lazy" />
+          <LazyImage src={image} alt={title} />
           <div className="ui-feature-card__media-scrim" aria-hidden="true" />
           {Icon && (
             <div className={`ui-feature-card__icon is-floating tone-${tone}`} aria-hidden="true">

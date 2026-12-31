@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -15,14 +15,22 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import CapabilityShowcase from "../../components/ui/CapabilityShowcase/CapabilityShowcase";
+import LazyImage from "../../components/ui/LazyImage/LazyImage";
+import ProgressiveGrid from "../../components/ui/ProgressiveGrid/ProgressiveGrid";
 import SmartLink from "../../components/ui/SmartLink/SmartLink";
+import ViewportSection from "../../components/ui/ViewportSection/ViewportSection";
 import MagneticWrap from "../../components/motion/MagneticWrap";
-import ThreeAmbientField from "../../components/motion/ThreeAmbientField";
 import TiltCard from "../../components/motion/TiltCard";
 import { usePageScrollAnimations } from "../../utils/gsapAnimations";
 import { usePrefersReducedMotion } from "../../utils/motionPreferences";
 import "./Home.scss";
+
+const CapabilityShowcase = lazy(() =>
+  import("../../components/ui/CapabilityShowcase/CapabilityShowcase")
+);
+const ThreeAmbientField = lazy(() =>
+  import("../../components/motion/ThreeAmbientField")
+);
 
 const heroCards = [
   {
@@ -69,49 +77,49 @@ const metrics = [
 const solutionGrid = [
   {
     title: "Personal Sites",
-    image: "/images/hero-creator.jpg",
+    image: "/images/home-bg.jpg",
     tone: "indigo",
     href: "/services#website-development",
   },
   {
     title: "Brand Identity",
-    image: "/images/showcase-brand.jpg",
+    image: "/images/brand-identity.jpg",
     tone: "royal",
     href: "/services#branding-growth",
   },
   {
     title: "Business Sites",
-    image: "/images/hero-business.jpg",
+    image: "/images/business-websites.jpg",
     tone: "azure",
     href: "/services#website-development",
   },
   {
     title: "E-Commerce",
-    image: "/images/showcase-commerce.jpg",
+    image: "/images/ecommerce-websites.jpg",
     tone: "cyan",
     href: "/services#website-development",
   },
   {
     title: "Studio UI/UX",
-    image: "/images/hero-studio.jpg",
+    image: "/images/modern-website-design.jpg",
     tone: "violet",
     href: "/services#website-development",
   },
   {
     title: "SEO & Analytics",
-    image: "/images/showcase-analytics.jpg",
+    image: "/images/seo-analysis.jpg",
     tone: "teal",
     href: "/services#branding-growth",
   },
   {
     title: "Mobile & CRM",
-    image: "/images/showcase-mobile.jpg",
+    image: "/images/mobile-crm.jpg",
     tone: "emerald",
     href: "/services#business-engagement",
   },
   {
     title: "Team & Support",
-    image: "/images/banner-team.jpg",
+    image: "/images/team-support.jpg",
     tone: "pine",
     href: "/business",
   },
@@ -121,19 +129,19 @@ const perspectives = [
   {
     tag: "Creators",
     title: "Turning personal brands into high-converting digital hubs",
-    image: "/images/hero-creator.jpg",
+    image: "/images/creators.jpg",
     href: "/services#branding-growth",
   },
   {
     tag: "Businesses",
     title: "Why managed digital operations beat DIY website builders",
-    image: "/images/hero-business.jpg",
+    image: "/images/home-bg2.jpg",
     href: "/business",
   },
   {
     tag: "Growth",
     title: "Connecting SEO, booking, and CRM into one seamless flow",
-    image: "/images/showcase-analytics.jpg",
+    image: "/images/digital-marketing-growth.jpg",
     href: "/services#business-engagement",
   },
 ];
@@ -239,6 +247,7 @@ export default function Home() {
           <video
             className="hero-banner-video"
             src="/videos/banner-meevano-dark.mp4"
+            preload="metadata"
             autoPlay
             muted
             loop
@@ -295,11 +304,10 @@ export default function Home() {
                 style={{ display: "flex", borderRadius: "18px" }}
               >
                 <SmartLink className="hero-photo-card" to={card.href} style={{ width: "100%" }}>
-                  <img
+                  <LazyImage
                     src={card.image}
                     alt={card.title}
-                    fetchPriority={card.priority ? "high" : undefined}
-                    loading={card.priority ? undefined : "lazy"}
+                    priority={Boolean(card.priority)}
                   />
                   <div className="hero-photo-card__overlay" aria-hidden="true" />
                   <div className="hero-photo-card__body">
@@ -314,15 +322,16 @@ export default function Home() {
       </section>
 
       {/* 2. Interactive Expanding Visual Accordion */}
-      <CapabilityShowcase />
+      <ViewportSection minHeight={480}>
+        <CapabilityShowcase />
+      </ViewportSection>
 
       {/* 3. Full-Width Photo Banner + Split Feature Strip */}
       <section className="team-banner-section" id="how-it-works">
         <div className="team-banner" data-scrub-scale>
-          <img
-            src="/images/banner-team.jpg"
+          <LazyImage
+            src="/images/product-roadmap-team.jpg"
             alt="Meevano studio specialists collaborating"
-            loading="lazy"
             data-parallax="-26"
           />
           <div className="team-banner__scrim" aria-hidden="true" />
@@ -379,7 +388,7 @@ export default function Home() {
 
         <div className="team-split__inner">
           <SmartLink className="team-split__dark" to="/services#website-management" data-reveal-up>
-            <img src="/images/hero-studio.jpg" alt="Managed digital studio" loading="lazy" data-parallax="-18" />
+            <LazyImage src="/images/fully-managed-services.jpg" alt="Managed digital studio" data-parallax="-18" />
             <div className="team-split__dark-scrim" aria-hidden="true" />
             <div className="team-split__dark-body">
               <span className="badge-pill">Zero Tech Stress</span>
@@ -462,10 +471,9 @@ export default function Home() {
         <div className="split-showcase__inner">
           <div className="split-row">
             <div className="split-row__media" data-clip-reveal>
-              <img
-                src="/images/feature-handshake.jpg"
+              <LazyImage
+                src="/images/partnership-model-1.jpg"
                 alt="Partnership and dedicated digital management"
-                loading="lazy"
                 data-parallax="-20"
               />
             </div>
@@ -496,10 +504,9 @@ export default function Home() {
 
           <div className="split-row is-reversed">
             <div className="split-row__media" data-clip-reveal>
-              <img
-                src="/images/showcase-mobile.jpg"
+              <LazyImage
+                src="/images/live-monitoring.jpg"
                 alt="Mobile-first website and CRM experience"
-                loading="lazy"
                 data-parallax="-20"
               />
               <div className="floating-glass-card">
@@ -565,8 +572,13 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="solutions-photo-grid" data-stagger-grid>
-            {solutionGrid.map((item) => (
+          <ProgressiveGrid
+            items={solutionGrid}
+            initialCount={4}
+            batchSize={4}
+            className="solutions-photo-grid"
+            data-stagger-grid
+            renderItem={(item) => (
               <TiltCard
                 key={item.title}
                 maxTilt={8}
@@ -581,7 +593,7 @@ export default function Home() {
                   style={{ width: "100%" }}
                 >
                   <div className="solution-photo-card__img">
-                    <img src={item.image} alt={item.title} loading="lazy" />
+                    <LazyImage src={item.image} alt={item.title} />
                   </div>
                   <div className="solution-photo-card__bar">
                     <span>{item.title}</span>
@@ -589,8 +601,8 @@ export default function Home() {
                   </div>
                 </SmartLink>
               </TiltCard>
-            ))}
-          </div>
+            )}
+          />
         </div>
       </section>
 
@@ -621,7 +633,7 @@ export default function Home() {
                   style={{ width: "100%" }}
                 >
                   <div className="perspective-card__img">
-                    <img src={post.image} alt={post.title} loading="lazy" />
+                    <LazyImage src={post.image} alt={post.title} />
                   </div>
                   <div className="perspective-card__body">
                     <span className="perspective-card__tag">{post.tag}</span>
@@ -638,8 +650,9 @@ export default function Home() {
       </section>
 
       {/* 9. Dark Aurora CTA + Split CTA */}
-      <section className="aurora-cta" data-scrub-scale>
-        <ThreeAmbientField variant="cta" />
+      <ViewportSection minHeight={360}>
+        <section className="aurora-cta" data-scrub-scale>
+          <ThreeAmbientField variant="cta" />
         <div className="aurora-cta__glow" aria-hidden="true" />
         <div className="aurora-cta__inner">
           <span className="aurora-cta__eyebrow">Beyond Websites</span>
@@ -655,6 +668,7 @@ export default function Home() {
           </MagneticWrap>
         </div>
       </section>
+      </ViewportSection>
 
       <section className="split-cta-bar" data-reveal-up>
         <div className="split-cta-bar__inner">
